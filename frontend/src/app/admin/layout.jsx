@@ -8,6 +8,7 @@ import {
   Gem,
   Package,
   Users,
+  CalendarCheck,
   ExternalLink,
   LogOut,
   ShieldAlert,
@@ -75,6 +76,7 @@ export default function AdminLayout({ children }) {
     { label: 'Jewelry Catalog', href: '/admin/products', icon: Gem },
     { label: 'Order Management', href: '/admin/orders', icon: Package },
     { label: 'Registered Patrons', href: '/admin/customers', icon: Users },
+    { label: 'Consultation Requests', href: '/admin/consultations', icon: CalendarCheck },
   ];
 
   return (

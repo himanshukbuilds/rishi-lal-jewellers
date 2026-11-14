@@ -341,7 +341,7 @@ export default function Footer() {
         </div>
 
         {/* College Project Disclaimer Badge */}
-        <div className="mt-6 p-3 rounded-sm bg-emerald-900/40 border border-gold-400/20 text-center text-[10px] text-ivory-300/70">
+        <div className="mt-6 mb-10 sm:mb-0 p-3 rounded-sm bg-emerald-900/40 border border-gold-400/20 text-center text-[10px] text-ivory-300/70">
           <p className="font-serif text-gold-300 font-medium mb-0.5">
             Academic Project Demonstration • INT252 (ReactJS) & INT257 (Modern Web App Development)
           </p>

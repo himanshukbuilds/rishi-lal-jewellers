@@ -10,7 +10,7 @@ const leftColumnCategories = [
     slug: 'bridal',
     image: '/images/categories/bridal.jpg',
     alt: 'Bridal jewellery collection',
-    heightClass: 'h-[220px] sm:h-[320px] md:h-[380px] lg:h-[420px]',
+    heightClass: 'h-[200px] sm:h-[320px] md:h-[380px] lg:h-[420px]',
     objectPosition: 'object-[center_20%]',
     priority: false,
   },
@@ -19,7 +19,7 @@ const leftColumnCategories = [
     slug: 'traditional',
     image: '/images/categories/traditional.jpg',
     alt: 'Traditional Indian jewellery collection',
-    heightClass: 'h-[260px] sm:h-[380px] md:h-[460px] lg:h-[540px]',
+    heightClass: 'h-[235px] sm:h-[380px] md:h-[460px] lg:h-[540px]',
     objectPosition: 'object-[center_20%]',
     priority: false,
   },
@@ -31,7 +31,7 @@ const rightColumnCategories = [
     slug: 'daily-wear',
     image: '/images/categories/daily-wear.jpg',
     alt: 'Casual and daily wear jewellery collection',
-    heightClass: 'h-[260px] sm:h-[380px] md:h-[460px] lg:h-[540px]',
+    heightClass: 'h-[235px] sm:h-[380px] md:h-[460px] lg:h-[540px]',
     objectPosition: 'object-[center_20%]',
     priority: false,
   },
@@ -40,7 +40,7 @@ const rightColumnCategories = [
     slug: 'ethnic',
     image: '/images/categories/ethnic.png',
     alt: 'Ethnic and festive jewellery collection',
-    heightClass: 'h-[220px] sm:h-[320px] md:h-[380px] lg:h-[420px]',
+    heightClass: 'h-[200px] sm:h-[320px] md:h-[380px] lg:h-[420px]',
     objectPosition: 'object-[center_25%]',
     priority: false,
   },
@@ -93,19 +93,19 @@ function CategoryCard({ category }) {
 
 export default function CategoryGrid() {
   return (
-    <section className="bg-white py-12 sm:py-16 lg:py-20" aria-labelledby="discover-categories-title">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#B49A58]">
+    <section className="bg-white py-7 sm:py-14 lg:py-20" aria-labelledby="discover-categories-title">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+        <header className="mx-auto mb-6 max-w-2xl text-center sm:mb-12">
+          <p className="mb-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#B49A58]">
             Find your style
           </p>
           <h2
             id="discover-categories-title"
-            className="font-serif text-3xl font-medium text-[#292923] sm:text-4xl"
+            className="font-serif text-[clamp(1.65rem,6.5vw,2.25rem)] font-medium text-[#292923] sm:text-4xl"
           >
             Shop by Category
           </h2>
-          <p className="mt-2 text-sm text-[#716D64] sm:text-base">
+          <p className="mt-1.5 sm:mt-2 text-xs min-[375px]:text-sm text-[#716D64] sm:text-base">
             Discover pieces for celebrations, traditions and every day.
           </p>
         </header>

@@ -38,53 +38,53 @@ export default function GiftGuide() {
   ];
 
   return (
-    <section className="py-20 sm:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+    <section className="py-10 sm:py-20 lg:py-28 bg-white">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-7 sm:mb-12">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[#C2AA6A] font-sans text-xs uppercase tracking-[0.25em] font-semibold mb-2">
               <Gift className="w-3.5 h-3.5" />
               <span>Gifts of Distinction</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#4A0B13] font-normal tracking-tight">
+            <h2 className="font-serif text-[clamp(1.65rem,6.5vw,2.25rem)] sm:text-4xl lg:text-5xl text-[#4A0B13] font-normal tracking-tight">
               Curated for Every Celebration
             </h2>
           </div>
-          <p className="mt-4 md:mt-0 font-sans text-xs sm:text-sm text-[#454545] max-w-md">
+          <p className="mt-2.5 md:mt-0 font-sans text-xs sm:text-sm text-[#454545] max-w-md">
             Whether welcoming a milestone anniversary or celebrating Diwali, find the ideal treasure packaged in our signature royal casket.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {tiers.map((tier) => (
             <Link
               key={tier.label}
               href={tier.link}
-              className="group relative rounded-sm overflow-hidden bg-[#F8F5EF] border border-[#E8C0B8]/50 p-5 flex flex-col justify-between hover:border-[#C2AA6A] hover:shadow-luxury transition-all duration-300"
+              className="group relative rounded-sm overflow-hidden bg-[#F8F5EF] border border-[#E8C0B8]/50 p-3 sm:p-5 flex flex-col justify-between hover:border-[#C2AA6A] hover:shadow-luxury transition-all duration-300"
             >
-              <div className="relative aspect-square w-full rounded-sm overflow-hidden mb-4 bg-white border border-[#E6DFD3]">
+              <div className="relative aspect-square w-full rounded-sm overflow-hidden mb-3 sm:mb-4 bg-white border border-[#E6DFD3]">
                 <Image
                   src={tier.image}
                   alt={tier.label}
                   fill
-                  sizes="(max-width: 640px) 100vw, 25vw"
+                  sizes="(max-width: 640px) 46vw, 25vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 
               <div>
-                <span className="text-[11px] font-sans font-bold text-[#8B1E2D] uppercase tracking-wider block mb-1">
+                <span className="text-[10px] sm:text-[11px] font-sans font-bold text-[#8B1E2D] uppercase tracking-wider block mb-0.5 sm:mb-1">
                   {tier.priceTag}
                 </span>
-                <h3 className="font-serif text-lg font-medium text-[#4A0B13] group-hover:text-[#C2AA6A] transition-colors">
+                <h3 className="font-serif text-sm sm:text-lg font-medium text-[#4A0B13] group-hover:text-[#C2AA6A] transition-colors leading-snug">
                   {tier.label}
                 </h3>
-                <p className="font-sans text-xs text-[#454545] mt-1 line-clamp-2">
+                <p className="font-sans text-[11px] sm:text-xs text-[#454545] mt-1 line-clamp-2">
                   {tier.description}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#E6DFD3] flex items-center justify-between text-xs font-sans font-semibold text-[#8B1E2D] group-hover:text-[#C2AA6A]">
+              <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-[#E6DFD3] flex items-center justify-between text-[11px] sm:text-xs font-sans font-semibold text-[#8B1E2D] group-hover:text-[#C2AA6A]">
                 <span>Explore Range</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </div>

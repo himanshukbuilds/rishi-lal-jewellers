@@ -123,7 +123,7 @@ export default function CinematicIntro({ onDismissComplete, dismissEnabled = tru
           Deep ruby-red, burgundy ribbons, champagne caustics & golden particles
           ═══════════════════════════════════════════════════════════════════════ */}
       {/* Layer 1: Approved Ruby Luxury Backdrop */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
+      <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
         <SilkFlowBackdrop
           src="/images/splash/bridal-intro-ruby-background.png"
           kind="intro"
@@ -141,22 +141,22 @@ export default function CinematicIntro({ onDismissComplete, dismissEnabled = tru
         }}
       />
 
-      {/* Layer 3: Delicate glowing particles carried through the ribbon artwork */}
-      <div className="absolute inset-0 pointer-events-none z-[2] overflow-hidden">
+      {/* Layer 3: Delicate glowing particles carried through the ribbon artwork (desktop only to prevent mobile text/portrait artifacts) */}
+      <div className="hidden lg:block absolute inset-0 pointer-events-none z-[2] overflow-hidden">
         <span
-          className="absolute top-[22%] left-[44%] w-2 h-2 rounded-full bg-[#FFE8A3] opacity-80 animate-ping"
+          className="absolute top-[22%] left-[44%] w-2 h-2 rounded-full bg-[#FFE8A3] opacity-80 animate-ping motion-reduce:animate-none"
           style={{ animationDuration: '3.4s' }}
         />
         <span
-          className="absolute top-[36%] right-[16%] w-2.5 h-2.5 rounded-full bg-[#FFD700] opacity-75 animate-pulse"
+          className="absolute top-[36%] right-[16%] w-2.5 h-2.5 rounded-full bg-[#FFD700] opacity-70 animate-pulse motion-reduce:animate-none"
           style={{ animationDuration: '2.6s' }}
         />
         <span
-          className="absolute top-[66%] left-[26%] w-1.5 h-1.5 rounded-full bg-white opacity-60 animate-ping"
+          className="absolute top-[66%] left-[26%] w-1.5 h-1.5 rounded-full bg-white opacity-60 animate-ping motion-reduce:animate-none"
           style={{ animationDuration: '4.2s' }}
         />
         <span
-          className="absolute top-[54%] right-[44%] w-2 h-2 rounded-full bg-[#FFE8A3] opacity-70 animate-pulse"
+          className="absolute top-[54%] right-[44%] w-2 h-2 rounded-full bg-[#FFE8A3] opacity-70 animate-pulse motion-reduce:animate-none"
           style={{ animationDuration: '3.1s' }}
         />
       </div>
@@ -165,13 +165,13 @@ export default function CinematicIntro({ onDismissComplete, dismissEnabled = tru
           CINEMATIC INTRO CONTENT CONTAINER
           Contains ONLY the 4 required visual elements. Zero extra UI.
           ═══════════════════════════════════════════════════════════════════════ */}
-      <div className="relative z-20 w-full h-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex flex-col justify-between py-8 sm:py-12 lg:py-14">
+      <div className="relative z-20 w-full h-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 flex flex-col justify-between pt-[max(1.1rem,env(safe-area-inset-top))] pb-0 sm:py-10 lg:py-14">
         {/* ─────────────────────────────────────────────────────────────────
             1. UPPER-LEFT BRANDING: OFFICIAL RL CREST + RISHI LAL JEWELLERS
             ───────────────────────────────────────────────────────────────── */}
-        <div className="flex items-center gap-3.5 sm:gap-4">
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           {/* Official existing RL crest, tinted champagne for contrast on ruby. */}
-          <div className="relative w-14 h-14 sm:w-20 sm:h-20 shrink-0">
+          <div className="relative w-11 h-11 min-[375px]:w-12 min-[375px]:h-12 sm:w-20 sm:h-20 shrink-0">
             <Image
               src="/images/logo-transparent.png"
               alt="Rishi Lal Jewellers Crest"
@@ -184,14 +184,14 @@ export default function CinematicIntro({ onDismissComplete, dismissEnabled = tru
           </div>
 
           {/* Thin Vertical Champagne Divider */}
-          <div className="h-12 sm:h-16 w-px bg-gradient-to-b from-transparent via-[#C2AA6A] to-transparent shrink-0" />
+          <div className="h-9 min-[375px]:h-10 sm:h-16 w-px bg-gradient-to-b from-transparent via-[#C2AA6A] to-transparent shrink-0" />
 
           {/* Stacked Brand Wordmark */}
-          <div className="flex flex-col justify-center text-left">
-            <span className="font-serif text-lg sm:text-2xl lg:text-[28px] tracking-[0.16em] sm:tracking-[0.19em] text-[#E8D7AD] uppercase leading-none font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]">
+          <div className="flex flex-col justify-center text-left min-w-0">
+            <span className="font-serif text-base min-[375px]:text-lg sm:text-2xl lg:text-[28px] tracking-[0.14em] sm:tracking-[0.19em] text-[#E8D7AD] uppercase leading-none font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]">
               RISHI LAL
             </span>
-            <span className="font-serif text-xs sm:text-sm tracking-[0.30em] text-[#E8D7AD] uppercase leading-tight mt-1">
+            <span className="font-serif text-[10px] min-[375px]:text-xs sm:text-sm tracking-[0.26em] sm:tracking-[0.30em] text-[#E8D7AD] uppercase leading-tight mt-0.5 sm:mt-1">
               JEWELLERS
             </span>
           </div>
@@ -199,14 +199,14 @@ export default function CinematicIntro({ onDismissComplete, dismissEnabled = tru
 
         {/* ─────────────────────────────────────────────────────────────────
             2 & 3 & 4. MAIN HERO: HEADLINE, SUPPORTING COPY & BLENDED BRIDE
-            Desktop: Side-by-side. Mobile: Stacked with natural flow.
+            Desktop: Side-by-side. Mobile: Balanced editorial copy + grand bride portrait rising smoothly into lower frame.
             ───────────────────────────────────────────────────────────────── */}
-        <div className="flex-1 flex items-center w-full my-auto py-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center w-full">
+        <div className="flex-1 min-h-0 flex flex-col lg:flex-row lg:items-center w-full pt-4 min-[375px]:pt-6 sm:pt-5 lg:py-4">
+          <div className="flex-1 min-h-0 flex flex-col justify-start lg:grid lg:grid-cols-12 gap-3 min-[375px]:gap-4 sm:gap-6 lg:gap-12 lg:items-center w-full">
             {/* LEFT COLUMN: HEADLINE & SUPPORTING COPY (lg:col-span-7) */}
-            <div className="lg:col-span-7 flex flex-col justify-center text-left max-w-2xl">
+            <div className="lg:col-span-7 flex flex-col justify-center text-left max-w-2xl shrink-0">
               {/* Three deliberate lines in Champagne Gold Serif */}
-              <h1 className="font-serif text-[clamp(2rem,8.2vw,3rem)] sm:text-5xl md:text-6xl lg:text-[66px] xl:text-[76px] font-normal tracking-[0.02em] sm:tracking-[0.05em] text-[#E8D7AD] leading-[1.06] sm:leading-[1.04] mb-4 sm:mb-6">
+              <h1 className="font-serif text-[clamp(1.55rem,6.9vw,2.75rem)] sm:text-5xl md:text-6xl lg:text-[66px] xl:text-[76px] font-normal tracking-[0.02em] sm:tracking-[0.05em] text-[#E8D7AD] leading-[1.06] sm:leading-[1.04] mb-2 sm:mb-5 lg:mb-6">
                 <span className="block drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
                   TIMELESS
                 </span>
@@ -219,23 +219,23 @@ export default function CinematicIntro({ onDismissComplete, dismissEnabled = tru
               </h1>
 
               {/* Supporting Copy (Two deliberate lines) */}
-              <p className="font-sans sm:font-serif text-sm sm:text-base md:text-lg lg:text-[19px] text-[#F5E6CC]/90 leading-relaxed font-light drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] max-w-xl">
+              <p className="font-sans sm:font-serif text-xs min-[375px]:text-[13.5px] sm:text-base md:text-lg lg:text-[19px] text-[#F5E6CC]/90 leading-snug sm:leading-relaxed font-light drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] max-w-xl">
                 Discover exquisite jewellery that celebrates<br className="hidden sm:inline" /> your most precious moments.
               </p>
             </div>
 
             {/* RIGHT COLUMN: LUXURIOUS BRIDAL PORTRAIT (lg:col-span-5)
                 Naturally blended into the scene with ZERO card, border, or box */}
-            <div className="lg:col-span-5 flex items-center justify-center relative">
-              <div className="relative w-full max-w-[190px] sm:max-w-[420px] lg:max-w-[590px] aspect-[4/5] sm:aspect-[3/4] flex items-center justify-center pointer-events-none">
-                {/* Seamless Radial Feather Mask — Melts edges directly into ruby backdrop */}
+            <div className="flex-1 min-h-0 w-full lg:col-span-5 flex items-end justify-center lg:items-center relative overflow-hidden pt-1 lg:pt-0">
+              <div className="relative h-full max-h-[58dvh] sm:max-h-none w-[min(94vw,430px)] sm:w-[min(64vw,420px)] lg:w-full lg:max-w-[590px] sm:aspect-[4/5] lg:aspect-[3/4] flex items-end justify-center lg:items-center pointer-events-none">
+                {/* Seamless Radial Feather Mask — Melts all edges cleanly into ruby backdrop */}
                 <div
                   className="relative w-full h-full pointer-events-none"
                   style={{
                     WebkitMaskImage:
-                      'radial-gradient(ellipse 88% 85% at 52% 45%, black 45%, rgba(0,0,0,0.65) 65%, transparent 95%)',
+                      'radial-gradient(ellipse 88% 76% at 50% 42%, black 40%, rgba(0,0,0,0.72) 66%, transparent 94%)',
                     maskImage:
-                      'radial-gradient(ellipse 88% 85% at 52% 45%, black 45%, rgba(0,0,0,0.65) 65%, transparent 95%)',
+                      'radial-gradient(ellipse 88% 76% at 50% 42%, black 40%, rgba(0,0,0,0.72) 66%, transparent 94%)',
                   }}
                 >
                   <Image
@@ -243,8 +243,8 @@ export default function CinematicIntro({ onDismissComplete, dismissEnabled = tru
                     alt="Rishi Lal Jewellers Bridal Portrait"
                     fill
                     priority
-                    sizes="(max-width: 640px) 340px, (max-width: 1024px) 420px, 490px"
-                    className="object-contain object-bottom filter contrast-[1.04] brightness-[1.02]"
+                    sizes="(max-width: 640px) 420px, (max-width: 1024px) 440px, 490px"
+                    className="object-contain object-bottom scale-[1.06] origin-bottom lg:scale-100 lg:origin-center filter contrast-[1.04] brightness-[1.02]"
                   />
                 </div>
               </div>
@@ -253,11 +253,9 @@ export default function CinematicIntro({ onDismissComplete, dismissEnabled = tru
         </div>
 
         {/* ─────────────────────────────────────────────────────────────────
-            EMPTY BOTTOM STRIP
-            No buttons, no navigation, no scroll indicators, no badges.
-            Translucent ribbons flow freely at the base.
+            EMPTY BOTTOM STRIP (Desktop breathing room only)
             ───────────────────────────────────────────────────────────────── */}
-        <div className="w-full h-6 pointer-events-none" />
+        <div className="hidden lg:block w-full h-6 pointer-events-none" />
       </div>
     </div>
   );

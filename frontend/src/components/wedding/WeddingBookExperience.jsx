@@ -49,6 +49,8 @@ const BRIDAL_TRADITIONS = [
     heroImage: '/images/wedding/models/rajasthani.jpg',
     imagePosition: 'center 15%',
     cardImage: '/images/wedding/approved_cards/rajasthani.png',
+    mobileThumb: '/images/wedding/approved_portraits/rajasthani.png',
+    mobileThumbClass: 'object-[65%_18%] scale-[1.14]',
     polaroids: [
       { label: 'Haldi', image: '/images/wedding/jewellery-sets/traditional-rajasthani-bridal-set.png', rotation: '-rotate-3' },
       { label: 'Mehendi', image: '/images/wedding/bangles/traditional-meenakari-bangles.png', rotation: 'rotate-2' },
@@ -71,6 +73,8 @@ const BRIDAL_TRADITIONS = [
     heroImage: '/images/wedding/models/punjabi.jpg',
     imagePosition: 'center 15%',
     cardImage: '/images/wedding/approved_cards/punjabi.png',
+    mobileThumb: '/images/wedding/approved_portraits/punjabi.png',
+    mobileThumbClass: 'object-[68%_18%] scale-[1.14]',
     polaroids: [
       { label: 'Jaggo', image: '/images/wedding/earrings/royal-polki-chandbali-earrings.png', rotation: '-rotate-2' },
       { label: 'Chooda', image: '/images/wedding/bangles/heavy-wedding-gold-chooda.png', rotation: 'rotate-2' },
@@ -91,7 +95,10 @@ const BRIDAL_TRADITIONS = [
     isBanner: false,
     heroImage: '/images/wedding/models/marathi_hd.png',
     imagePosition: 'center 18%',
+    mobileHeroClass: 'scale-[1.26] origin-[22%_18%] md:scale-100 md:origin-center',
     cardImage: '/images/wedding/approved_cards/marathi.png',
+    mobileThumb: '/images/wedding/approved_portraits/marathi.png',
+    mobileThumbClass: 'object-[60%_18%] scale-[1.12]',
     polaroids: [
       { label: 'Haldi', image: '/images/wedding/book/polaroid-haldi.png', rotation: '-rotate-3' },
       { label: 'Mehendi', image: '/images/wedding/book/polaroid-mehendi.png', rotation: 'rotate-2' },
@@ -112,7 +119,10 @@ const BRIDAL_TRADITIONS = [
     isBanner: false,
     heroImage: '/images/wedding/models/bengali.jpg',
     imagePosition: 'center 20%',
+    mobileHeroClass: 'object-[62%_20%]',
     cardImage: '/images/wedding/approved_cards/bengali.png',
+    mobileThumb: '/images/wedding/approved_portraits/bengali.png',
+    mobileThumbClass: 'object-[58%_15%] scale-[1.10]',
     polaroids: [
       { label: 'Gaye Holud', image: '/images/wedding/maang-tikka/traditional-kundan-maang-tikka.png', rotation: '-rotate-2' },
       { label: 'Saat Paak', image: '/images/wedding/necklaces/layered-heritage-gold-necklace.png', rotation: 'rotate-1' },
@@ -133,7 +143,10 @@ const BRIDAL_TRADITIONS = [
     isBanner: false,
     heroImage: '/images/wedding/models/telugu.jpg',
     imagePosition: 'center 18%',
+    mobileHeroClass: 'scale-[1.12] object-[55%_22%] md:scale-100',
     cardImage: '/images/wedding/approved_cards/telugu.png',
+    mobileThumb: '/images/wedding/approved_portraits/telugu.png',
+    mobileThumbClass: 'object-[64%_18%] scale-[1.14]',
     polaroids: [
       { label: 'Pelli Kooturu', image: '/images/wedding/necklaces/traditional-lakshmi-gold-necklace.png', rotation: '-rotate-3' },
       { label: 'Mangalasutram', image: '/images/wedding/necklaces/south-indian-bridal-necklace.png', rotation: 'rotate-2' },
@@ -154,7 +167,10 @@ const BRIDAL_TRADITIONS = [
     isBanner: false,
     heroImage: '/images/wedding/tamil_bride_hero.jpg',
     imagePosition: '68% 28%',
+    mobileHeroClass: 'object-[54%_22%]',
     cardImage: '/images/wedding/approved_cards/tamil.png',
+    mobileThumb: '/images/wedding/approved_portraits/tamil.png',
+    mobileThumbClass: 'object-[52%_18%] scale-[1.10]',
     polaroids: [
       { label: 'Nalangu', image: '/images/wedding/earrings/antique-temple-gold-earrings.png', rotation: '-rotate-2' },
       { label: 'Muhurtham', image: '/images/wedding/necklaces/traditional-lakshmi-gold-necklace.png', rotation: 'rotate-2' },
@@ -175,7 +191,10 @@ const BRIDAL_TRADITIONS = [
     isBanner: false,
     heroImage: '/images/wedding/metro_bride_hero.jpg',
     imagePosition: '52% 24%',
+    mobileHeroClass: 'object-[52%_20%]',
     cardImage: '/images/wedding/approved_cards/metro.png',
+    mobileThumb: '/images/wedding/approved_portraits/metro.png',
+    mobileThumbClass: 'object-[46%_16%] scale-[1.12]',
     polaroids: [
       { label: 'Cocktail', image: '/images/wedding/earrings/bridal-diamond-drop-earrings.png', rotation: '-rotate-2' },
       { label: 'Sangeet', image: '/images/wedding/rings/classic-bridal-diamond-ring.png', rotation: 'rotate-1' },
@@ -299,17 +318,17 @@ export default function WeddingBookExperience() {
         </div>
 
         {/* Section Header: EXPLORE THE TRADITIONS */}
-        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-[#540D1D] tracking-[0.08em] uppercase">
+        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-8">
+          <h1 className="font-serif text-2xl min-[390px]:text-3xl sm:text-4xl md:text-5xl font-normal text-[#540D1D] tracking-[0.06em] sm:tracking-[0.08em] uppercase">
             Explore the Traditions
           </h1>
           {/* Subtle gold flourish divider */}
-          <div className="mt-2.5 flex items-center justify-center gap-3">
-            <span className="w-12 sm:w-16 h-px bg-gradient-to-r from-transparent to-[#C2AA6A]" />
+          <div className="mt-2 sm:mt-2.5 flex items-center justify-center gap-3">
+            <span className="w-10 sm:w-16 h-px bg-gradient-to-r from-transparent to-[#C2AA6A]" />
             <span className="text-[#C2AA6A] text-xs">✦</span>
-            <span className="w-12 sm:w-16 h-px bg-gradient-to-l from-transparent to-[#C2AA6A]" />
+            <span className="w-10 sm:w-16 h-px bg-gradient-to-l from-transparent to-[#C2AA6A]" />
           </div>
-          <p className="mt-2 text-xs sm:text-sm font-sans text-[#7A6355]">
+          <p className="mt-2 text-xs sm:text-sm font-sans text-[#7A6355] px-2">
             Discover the handcrafted heritage of regional Indian bridal jewellery by Rishi Lal Jewellers.
           </p>
         </div>
@@ -320,7 +339,7 @@ export default function WeddingBookExperience() {
         ═══════════════════════════════════════════════════════════════════ */}
         <div className="relative z-10 max-w-[1560px] mx-auto w-full">
           {/* Flex Row: Main Open Book (72%) + Layered Side Cards (28%) */}
-          <div className="flex flex-col lg:flex-row items-stretch gap-4 sm:gap-6 min-h-[460px] sm:min-h-[520px] lg:min-h-[540px] xl:min-h-[570px] max-h-[620px]">
+          <div className="flex flex-col lg:flex-row items-stretch gap-4 sm:gap-6 lg:min-h-[540px] xl:min-h-[570px] lg:max-h-[620px]">
             {/* ──────────────────────────────────────────────────
                 LEFT / MAIN: ACTIVE BRIDAL STORYBOOK (~72% width)
                 Renders either 16:9 complete banner (Rajasthani/Punjabi)
@@ -338,7 +357,7 @@ export default function WeddingBookExperience() {
               }}
             >
               {/* Inner Double Filigree Gold Border & Corner Cross Stars */}
-              <div className="absolute inset-2 sm:inset-3 pointer-events-none border border-[#C2AA6A]/35 rounded-xl sm:rounded-2xl z-20">
+              <div className="hidden md:block absolute inset-2 sm:inset-3 pointer-events-none border border-[#C2AA6A]/35 rounded-xl sm:rounded-2xl z-20">
                 <span className="absolute -top-1.5 -left-1.5 text-xs text-[#C2AA6A]">✦</span>
                 <span className="absolute -top-1.5 -right-1.5 text-xs text-[#C2AA6A]">✦</span>
                 <span className="absolute -bottom-1.5 -left-1.5 text-xs text-[#C2AA6A]">✦</span>
@@ -346,7 +365,7 @@ export default function WeddingBookExperience() {
               </div>
 
               {/* Left Spine Shadow */}
-              <div className="absolute top-0 left-0 bottom-0 w-6 sm:w-10 z-20 pointer-events-none bg-gradient-to-r from-black/25 via-black/10 to-transparent" />
+              <div className="hidden md:block absolute top-0 left-0 bottom-0 w-6 sm:w-10 z-20 pointer-events-none bg-gradient-to-r from-black/25 via-black/10 to-transparent" />
 
               {/* ──────────────────────────────────────────────
                   CONTENT: Conditional on isBanner
@@ -355,42 +374,78 @@ export default function WeddingBookExperience() {
                 /* Pre-baked High-Resolution 16:9 Banner (Rajasthani / Punjabi) */
                 <div
                   onClick={handleOpenCurrentCollection}
-                  className="group relative w-full h-full min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] xl:min-h-[560px] cursor-pointer overflow-hidden"
+                  className="group relative w-full md:h-full md:min-h-[520px] xl:min-h-[560px] cursor-pointer overflow-hidden flex flex-col md:block"
                   title={`Click to open dedicated ${currentBride.title} collection`}
                 >
-                  <SafeImage
-                    src={currentBride.bannerImage}
-                    alt={`${currentBride.title} - Rishi Lal Jewellers`}
-                    fill
-                    priority
-                    quality={85}
-                    sizes="(max-width: 1440px) 100vw, 1440px"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.01]"
-                  />
+                  <div className="relative w-full aspect-[16/9] md:aspect-auto md:h-full overflow-hidden">
+                    <SafeImage
+                      src={currentBride.bannerImage}
+                      alt={`${currentBride.title} - Rishi Lal Jewellers`}
+                      fill
+                      priority
+                      quality={85}
+                      sizes="(max-width: 767px) 96vw, (max-width: 1440px) 75vw, 1100px"
+                      className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.01]"
+                    />
+                  </div>
 
-                  {/* Top Badge */}
-                  <div className="absolute top-4 sm:top-6 left-4 sm:left-8 z-30">
-                    <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-[#C2AA6A]/60 text-[#F8F5EF] text-[10px] sm:text-xs font-sans tracking-widest uppercase">
+                  {/* Mobile Compact Caption & Action Bar below uncropped 16:9 artwork (< 768px) */}
+                  <div className="md:hidden px-4 py-3.5 bg-[#FAF7F2] border-t border-[#C2AA6A]/35 flex flex-col gap-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#C2AA6A]/50 text-[#8B1E2D] text-[9.5px] font-sans tracking-wider uppercase font-semibold">
+                        <Crown className="w-3 h-3 text-[#C2AA6A] shrink-0" />
+                        <span>{currentBride.badge}</span>
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <h2 className="font-serif text-lg font-medium text-[#4A0B13] leading-tight">
+                          {currentBride.title}
+                        </h2>
+                        <p className="font-serif italic text-xs text-[#7A6355] truncate">
+                          &ldquo;{currentBride.tagline}&rdquo;
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className="
+                          inline-flex items-center gap-1.5 px-4 py-2 rounded-full shrink-0
+                          bg-[#540D1D] hover:bg-[#6E1126] text-[#F8F5EF]
+                          border border-[#C2AA6A]/80 shadow-md
+                          text-[10.5px] font-sans tracking-wider uppercase font-semibold
+                          cursor-pointer
+                        "
+                      >
+                        <BookOpen className="w-3.5 h-3.5 text-[#C2AA6A]" />
+                        <span>Open</span>
+                        <ArrowRight className="w-3 h-3 text-[#C2AA6A]" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Desktop Top Badge */}
+                  <div className="hidden md:block absolute top-6 left-8 z-30">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-[#C2AA6A]/60 text-[#F8F5EF] text-xs font-sans tracking-widest uppercase">
                       <Crown className="w-3.5 h-3.5 text-[#C2AA6A]" />
                       <span>{currentBride.badge}</span>
                     </div>
                   </div>
 
-                  {/* Floating Action Button */}
-                  <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-8 z-30">
+                  {/* Desktop Floating Action Button */}
+                  <div className="hidden md:block absolute bottom-6 right-8 z-30">
                     <button
                       type="button"
                       className="
-                        inline-flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full
+                        inline-flex items-center gap-2 px-7 py-3 rounded-full
                         bg-[#540D1D]/95 hover:bg-[#540D1D] text-[#F8F5EF]
                         border border-[#C2AA6A] shadow-[0_8px_25px_rgba(0,0,0,0.45)]
-                        backdrop-blur-md text-[10px] sm:text-xs md:text-sm font-sans tracking-widest uppercase font-semibold
+                        backdrop-blur-md text-xs md:text-sm font-sans tracking-widest uppercase font-semibold
                         transition-all duration-300 group-hover:scale-105 active:scale-95 cursor-pointer
                       "
                     >
-                      <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2AA6A]" />
+                      <BookOpen className="w-4 h-4 text-[#C2AA6A]" />
                       <span>Open {currentBride.title}</span>
-                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C2AA6A] transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="w-4 h-4 text-[#C2AA6A] transition-transform group-hover:translate-x-1" />
                     </button>
                   </div>
                 </div>
@@ -400,38 +455,39 @@ export default function WeddingBookExperience() {
                    Matches Tanishq Rivaah Reference Screenshot Exactly!
                    Editorial Column (Left) + High-Res Model Portrait (Right)
                 ────────────────────────────────────────────── */
-                <div className="relative w-full h-full min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] xl:min-h-[560px] flex flex-col md:flex-row items-stretch justify-between bg-[#FAF7F2] overflow-hidden">
+                <div className="relative w-full md:h-full md:min-h-[460px] lg:min-h-[520px] xl:min-h-[560px] flex flex-col md:flex-row items-stretch justify-between bg-[#FAF7F2] overflow-hidden">
                   {/* LEFT EDITORIAL COLUMN (~48% width on desktop) */}
-                  <div className="relative z-10 w-full md:w-[48%] lg:w-[45%] p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                  <div className="relative z-10 w-full md:w-[48%] lg:w-[45%] p-4 pt-5 pb-4 sm:p-8 lg:p-10 flex flex-col justify-between">
                     <div>
                       {/* Top Badge */}
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-[#C2AA6A]/50 text-[#8B1E2D] text-[10px] font-sans tracking-widest uppercase font-semibold mb-4 sm:mb-6 shadow-xs">
-                        <Crown className="w-3 h-3 text-[#C2AA6A]" />
+                      <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white/90 border border-[#C2AA6A]/50 text-[#8B1E2D] text-[9.5px] sm:text-[10px] font-sans tracking-wider sm:tracking-widest uppercase font-semibold mb-2.5 sm:mb-6 shadow-xs">
+                        <Crown className="w-3 h-3 text-[#C2AA6A] shrink-0" />
                         <span>{currentBride.badge}</span>
                       </div>
 
                       {/* Large Luxury Serif Title: e.g. "METRO BRIDE" */}
-                      <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-normal text-[#4A0B13] tracking-tight leading-[1.05] uppercase">
+                      <h2 className="font-serif text-2xl min-[390px]:text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-normal text-[#4A0B13] tracking-tight leading-[1.06] uppercase">
                         <span>{currentBride.shortTitle}</span>
-                        <br />
+                        <span className="md:hidden"> </span>
+                        <br className="hidden md:block" />
                         <span className="text-[#3B0712]/90">BRIDE</span>
                       </h2>
 
                       {/* Subtitle / Tagline */}
-                      <p className="mt-2.5 sm:mt-3.5 font-serif italic text-sm sm:text-base lg:text-lg text-[#7A6355]">
+                      <p className="mt-1.5 sm:mt-3.5 font-serif italic text-xs min-[390px]:text-sm sm:text-base lg:text-lg text-[#7A6355]">
                         &ldquo;{currentBride.tagline}&rdquo;
                       </p>
 
                       {/* EXPLORE Pill Button */}
-                      <div className="mt-4 sm:mt-6">
+                      <div className="mt-3.5 sm:mt-6">
                         <button
                           type="button"
                           onClick={handleOpenCurrentCollection}
                           className="
-                            inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full
+                            inline-flex items-center gap-2 px-5 sm:px-8 py-2 sm:py-3 rounded-full
                             bg-[#540D1D] hover:bg-[#6E1126] text-[#F8F5EF]
                             border border-[#C2AA6A]/80 shadow-[0_6px_20px_rgba(84,13,29,0.35)]
-                            text-xs sm:text-sm font-sans tracking-[0.2em] uppercase font-semibold
+                            text-[11px] sm:text-sm font-sans tracking-[0.16em] sm:tracking-[0.2em] uppercase font-semibold
                             transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer
                           "
                         >
@@ -476,7 +532,7 @@ export default function WeddingBookExperience() {
                       Renders the High-Resolution Model Portrait Crisp & Uncropped! */}
                   <div
                     onClick={handleOpenCurrentCollection}
-                    className="relative w-full md:w-[52%] lg:w-[55%] min-h-[300px] sm:min-h-[400px] md:min-h-full cursor-pointer overflow-hidden bg-[#F5EFEB]"
+                    className="relative w-full aspect-[4/3] sm:aspect-[16/11] md:aspect-auto md:w-[52%] lg:w-[55%] md:min-h-full cursor-pointer overflow-hidden bg-[#F5EFEB]"
                   >
                     <SafeImage
                       src={currentBride.heroImage}
@@ -484,18 +540,21 @@ export default function WeddingBookExperience() {
                       fill
                       priority
                       quality={85}
-                      sizes="(max-width: 768px) 100vw, 55vw"
-                      className="object-cover transition-transform duration-700 hover:scale-[1.01]"
+                      sizes="(max-width: 767px) 96vw, 55vw"
+                      className={`object-cover transition-transform duration-700 hover:scale-[1.01] ${currentBride.mobileHeroClass || 'object-center'}`}
                       style={{
                         objectPosition: currentBride.imagePosition || 'center top',
                       }}
                     />
 
+                    {/* Soft top feather connecting mobile ivory copy with bride portrait */}
+                    <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#FAF7F2] via-[#FAF7F2]/40 to-transparent pointer-events-none md:hidden" />
+
                     {/* Soft Feather Gradient at Left Edge Blending into Ivory Page */}
                     <div className="absolute inset-y-0 left-0 w-20 sm:w-32 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/50 to-transparent pointer-events-none hidden md:block" />
 
-                    {/* Subtle vignette at top and bottom */}
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+                    {/* Subtle vignette at bottom */}
+                    <div className="absolute inset-x-0 bottom-0 h-12 sm:h-16 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
                   </div>
                 </div>
               )}
@@ -558,6 +617,7 @@ export default function WeddingBookExperience() {
                           src={bride.cardImage}
                           alt={`${bride.title} Preview`}
                           fill
+                          loading="eager"
                           quality={85}
                           sizes="80px"
                           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -596,8 +656,8 @@ export default function WeddingBookExperience() {
                 })}
               </div>
 
-              {/* Mobile / Tablet: Horizontal Scrollable Strip */}
-              <div className="flex lg:hidden flex-row gap-2 flex-1 overflow-x-auto scrollbar-thin scrollbar-thumb-[#C2AA6A]/40 scrollbar-track-transparent pb-1">
+              {/* Mobile / Tablet: Horizontal Scrollable Strip (Displays ~3.2 cards clearly on narrow phones) */}
+              <div className="flex lg:hidden flex-row gap-2.5 sm:gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 px-0.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#C2AA6A]/50 [&::-webkit-scrollbar-track]:bg-[#E6DFD3]/40">
                 {BRIDAL_TRADITIONS.map((bride, idx) => {
                   const isActive = idx === activeIndex;
 
@@ -608,30 +668,30 @@ export default function WeddingBookExperience() {
                       onClick={() => goToSlide(idx)}
                       disabled={isTransitioning}
                       className={`
-                        group relative flex-shrink-0 flex flex-col rounded-xl overflow-hidden
+                        group relative flex-shrink-0 snap-start flex flex-col rounded-xl overflow-hidden
                         transition-all duration-300 cursor-pointer text-left
+                        w-[calc((100%-22px)/3.25)] min-w-[88px] sm:w-[116px]
                         ${
                           isActive
-                            ? 'ring-2 ring-[#C2AA6A] shadow-[0_0_16px_rgba(194,170,106,0.65)]'
-                            : 'border border-[#C2AA6A]/35 hover:border-[#8B1E2D]/60 opacity-80 hover:opacity-100'
+                            ? 'border-2 border-[#C2AA6A] ring-2 ring-[#C2AA6A]/50 shadow-[0_4px_14px_rgba(194,170,106,0.45)] bg-white'
+                            : 'border border-[#C2AA6A]/40 hover:border-[#8B1E2D]/60 opacity-90 hover:opacity-100 bg-white'
                         }
                       `}
-                      style={{ width: '84px', minHeight: '120px' }}
                       aria-label={`Select ${bride.title}`}
                     >
-                      <div className="relative w-full flex-1 overflow-hidden bg-[#240307]" style={{ minHeight: '80px' }}>
+                      <div className="relative w-full aspect-[4/4.5] overflow-hidden bg-[#240307]">
                         <SafeImage
-                          src={bride.cardImage}
+                          src={bride.mobileThumb || bride.cardImage}
                           alt={`${bride.title} Preview`}
                           fill
                           quality={85}
-                          sizes="84px"
-                          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          sizes="116px"
+                          className={`object-cover transition-transform duration-500 ${bride.mobileThumbClass || 'object-center'}`}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                        <div className="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-black/45 to-transparent pointer-events-none" />
                       </div>
-                      <div className={`px-1 py-1 text-center ${isActive ? 'bg-[#FAF4EC]' : 'bg-white'}`}>
-                        <p className={`font-serif text-[8.5px] font-bold uppercase tracking-wider leading-tight ${isActive ? 'text-[#540D1D]' : 'text-[#3B0712]'}`}>
+                      <div className={`px-1 py-2 text-center border-t border-[#C2AA6A]/20 ${isActive ? 'bg-[#FAF4EC]' : 'bg-white'}`}>
+                        <p className={`font-serif text-[10px] min-[375px]:text-[11px] font-bold uppercase tracking-[0.05em] leading-tight truncate ${isActive ? 'text-[#540D1D]' : 'text-[#3B0712]'}`}>
                           {bride.shortTitle}
                         </p>
                       </div>
@@ -642,7 +702,7 @@ export default function WeddingBookExperience() {
 
               {/* Bottom Active Notice */}
               <div className="mt-2.5 pt-2 border-t border-[#C2AA6A]/25 text-center">
-                <p className="text-[10px] font-sans text-[#735C4A]">
+                <p className="text-[11px] font-sans text-[#735C4A]">
                   Active: <strong className="text-[#540D1D] font-serif font-semibold">{currentBride.title}</strong>
                 </p>
               </div>
@@ -654,7 +714,7 @@ export default function WeddingBookExperience() {
               Circular Prev Button + Centered Pagination Dots + Circular Next Button
               Thin champagne-gold borders · White/ivory background · Burgundy active dot
           ═════════════════════════════════════════════════════════════════ */}
-          <div className="mt-8 sm:mt-10 flex items-center justify-center gap-6 sm:gap-8">
+          <div className="mt-6 sm:mt-10 flex items-center justify-center gap-2 min-[390px]:gap-3.5 sm:gap-8 px-2">
             {/* Circular Previous Button */}
             <button
               type="button"
@@ -662,7 +722,7 @@ export default function WeddingBookExperience() {
               disabled={isTransitioning}
               aria-label="Previous bridal tradition"
               className="
-                group w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center
+                group w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shrink-0
                 bg-white/95 hover:bg-[#540D1D] text-[#8B1E2D] hover:text-white
                 border border-[#C2AA6A]/60 hover:border-[#540D1D]
                 shadow-[0_2px_10px_rgba(194,170,106,0.25)]
@@ -670,12 +730,12 @@ export default function WeddingBookExperience() {
                 cursor-pointer disabled:opacity-40
               "
             >
-              <ChevronLeft className="w-5 h-5 text-[#8B1E2D] group-hover:text-white transition-colors" />
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-[#8B1E2D] group-hover:text-white transition-colors" />
             </button>
 
             {/* Pagination Dots */}
             <div
-              className="flex items-center gap-2.5 sm:gap-3 px-3 py-1.5"
+              className="flex items-center gap-1 min-[390px]:gap-2 sm:gap-3 px-1 sm:px-3 py-1.5"
               role="tablist"
               aria-label="Bridal traditions navigation"
             >
@@ -689,14 +749,14 @@ export default function WeddingBookExperience() {
                     role="tab"
                     aria-selected={isActive}
                     aria-label={`View ${bride.title}`}
-                    className="p-1 focus:outline-none cursor-pointer group"
+                    className="p-0.5 sm:p-1 focus:outline-none cursor-pointer group"
                   >
                     <span
                       className={`
                         block rounded-full transition-all duration-300
                         ${
                           isActive
-                            ? 'w-3 h-3 sm:w-3.5 sm:h-3.5 bg-[#540D1D] ring-2 ring-[#C2AA6A] shadow-[0_0_8px_rgba(84,13,29,0.6)]'
+                            ? 'w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-[#540D1D] ring-2 ring-[#C2AA6A] shadow-[0_0_8px_rgba(84,13,29,0.6)]'
                             : 'w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#C2AA6A]/45 hover:bg-[#8B1E2D]/70 group-hover:scale-125'
                         }
                       `}
@@ -713,7 +773,7 @@ export default function WeddingBookExperience() {
               disabled={isTransitioning}
               aria-label="Next bridal tradition"
               className="
-                group w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center
+                group w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shrink-0
                 bg-white/95 hover:bg-[#540D1D] text-[#8B1E2D] hover:text-white
                 border border-[#C2AA6A]/60 hover:border-[#540D1D]
                 shadow-[0_2px_10px_rgba(194,170,106,0.25)]
@@ -721,7 +781,7 @@ export default function WeddingBookExperience() {
                 cursor-pointer disabled:opacity-40
               "
             >
-              <ChevronRight className="w-5 h-5 text-[#8B1E2D] group-hover:text-white transition-colors" />
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-[#8B1E2D] group-hover:text-white transition-colors" />
             </button>
           </div>
         </div>
@@ -746,8 +806,8 @@ export default function WeddingBookExperience() {
         </div>
 
         {/* Categories Filter Tabs */}
-        <div className="mb-10 flex items-center justify-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-full bg-white border border-[#D8C7B0]/60 shadow-sm max-w-full overflow-x-auto">
+        <div className="mb-8 sm:mb-10 flex items-center justify-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-2 sm:p-1.5 rounded-2xl md:rounded-full bg-white border border-[#D8C7B0]/60 shadow-sm max-w-full">
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               return (
@@ -755,7 +815,7 @@ export default function WeddingBookExperience() {
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`
-                    px-5 py-2.5 rounded-full text-xs font-sans tracking-wider transition-all whitespace-nowrap cursor-pointer
+                    px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-sans tracking-wider transition-all whitespace-nowrap cursor-pointer
                     ${
                       isSelected
                         ? 'bg-[#540D1D] text-white font-semibold shadow-xs'
@@ -771,7 +831,7 @@ export default function WeddingBookExperience() {
         </div>
 
         {/* Product Count & Active Status */}
-        <div className="mb-6 flex items-center justify-between text-xs sm:text-sm font-sans text-[#735C4A] border-b border-[#D8C7B0]/40 pb-3">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-sans text-[#735C4A] border-b border-[#D8C7B0]/40 pb-3">
           <span>
             Showing <strong className="text-[#3B0712]">{filteredProducts.length}</strong> heirloom designs for{' '}
             <span className="text-[#540D1D] font-serif font-medium">{currentBride.title}</span>

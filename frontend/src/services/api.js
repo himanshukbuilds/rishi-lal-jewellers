@@ -311,6 +311,36 @@ class ApiClient {
     const endpoint = forceRefresh ? '/metal-prices/silver?refresh=true' : '/metal-prices/silver';
     return await this.request(endpoint);
   }
+
+  // Meet Our Expert — Consultations
+  async submitConsultation(consultationData) {
+    return this.request('/consultations', {
+      method: 'POST',
+      body: JSON.stringify(consultationData),
+    });
+  }
+
+  async getAdminConsultations(params = {}) {
+    const query = new URLSearchParams(params).toString();
+    return this.request(`/consultations${query ? `?${query}` : ''}`);
+  }
+
+  async getAdminConsultation(id) {
+    return this.request(`/consultations/${id}`);
+  }
+
+  async updateAdminConsultationStatus(id, { status, adminNotes }) {
+    return this.request(`/consultations/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status, adminNotes }),
+    });
+  }
+
+  async deleteAdminConsultation(id) {
+    return this.request(`/consultations/${id}`, {
+      method: 'DELETE',
+    });
+  }
 }
 
 export const api = new ApiClient();

@@ -102,8 +102,8 @@ export default function ProductCard({ product }) {
 
         {/* Price & Status Section */}
         <div className="mt-2 sm:mt-3 border-t border-[#E6DFD3] pt-2 sm:pt-3">
-          <div className="flex items-baseline justify-between gap-1 sm:gap-2">
-            <span className="font-serif text-[15px] sm:text-[17px] md:text-[19px] font-bold tracking-tight text-[#7D2934]">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-1.5 gap-y-0.5">
+            <span className="font-serif text-[14px] min-[375px]:text-[15px] sm:text-[17px] md:text-[19px] font-bold tracking-tight text-[#7D2934]">
               {formatPrice(product.price)}
             </span>
             {product.originalPrice && Number(product.originalPrice) > Number(product.price) && (

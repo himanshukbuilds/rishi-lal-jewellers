@@ -20,9 +20,9 @@ export default function BrandLogo({
   const [imageError, setImageError] = useState(false);
 
   const sizeMap = {
-    sm: { imgClass: 'w-7 h-7 sm:w-9 sm:h-9', text: 'text-xs sm:text-sm md:text-base', sub: 'text-[8px] sm:text-[9px]' },
-    md: { imgClass: 'w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12', text: 'text-sm sm:text-base md:text-xl lg:text-2xl', sub: 'text-[9px] sm:text-[10px]' },
-    lg: { imgClass: 'w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16', text: 'text-base sm:text-xl md:text-2xl lg:text-3xl', sub: 'text-[10px] sm:text-xs' },
+    sm: { imgClass: 'w-6 h-6 min-[360px]:w-7 min-[360px]:h-7 sm:w-9 sm:h-9', text: 'text-[9.5px] min-[360px]:text-[11px] min-[390px]:text-[12px] min-[414px]:text-[13px] sm:text-sm md:text-base', sub: 'text-[8px] sm:text-[9px]' },
+    md: { imgClass: 'w-6 h-6 min-[360px]:w-7 min-[360px]:h-7 min-[400px]:w-8 min-[400px]:h-8 sm:w-10 sm:h-10 md:w-12 md:h-12', text: 'text-[9.5px] min-[360px]:text-[11px] min-[390px]:text-[12px] min-[414px]:text-[13px] sm:text-base md:text-xl lg:text-2xl', sub: 'text-[9px] sm:text-[10px]' },
+    lg: { imgClass: 'w-9 h-9 sm:w-12 sm:h-12 md:w-16 md:h-16', text: 'text-sm sm:text-xl md:text-2xl lg:text-3xl', sub: 'text-[10px] sm:text-xs' },
   };
 
   const { imgClass, text, sub } = sizeMap[size] || sizeMap.md;
@@ -44,7 +44,7 @@ export default function BrandLogo({
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-2 sm:gap-3 group transition-opacity hover:opacity-95 min-w-0 max-w-full ${className}`}
+      className={`inline-flex items-center gap-1.5 min-[375px]:gap-2 sm:gap-3 group transition-opacity hover:opacity-95 min-w-0 max-w-full ${className}`}
       aria-label={`${BRAND_CONFIG.name} Home`}
     >
       <div className={`relative flex items-center justify-center rounded-full overflow-hidden p-0.5 border border-gold-400/50 bg-ivory-50 shadow-xs transition-transform duration-300 group-hover:scale-105 shrink-0 ${imgClass}`}>
@@ -68,7 +68,7 @@ export default function BrandLogo({
       </div>
       <div className="flex flex-col min-w-0">
         <span
-          className={`font-serif tracking-[0.10em] sm:tracking-[0.16em] md:tracking-[0.20em] font-semibold uppercase transition-colors leading-tight truncate ${textColor} ${text}`}
+          className={`font-serif tracking-[0.02em] min-[360px]:tracking-[0.05em] min-[390px]:tracking-[0.08em] sm:tracking-[0.16em] md:tracking-[0.20em] font-semibold uppercase transition-colors leading-tight truncate ${textColor} ${text}`}
         >
           {BRAND_CONFIG.name}
         </span>

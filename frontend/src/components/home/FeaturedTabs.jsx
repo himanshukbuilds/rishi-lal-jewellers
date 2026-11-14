@@ -26,10 +26,10 @@ export default function FeaturedTabs() {
   const currentProducts = data?.[activeTab] || [];
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-y border-[#E6DFD3]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-10 sm:py-20 lg:py-24 bg-white border-y border-[#E6DFD3]">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-10">
           <p className="font-sans text-xs uppercase tracking-[0.25em] text-[#C2AA6A] font-semibold mb-2">
             Signature Ensembles
           </p>

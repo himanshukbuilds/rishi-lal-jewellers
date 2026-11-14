@@ -8,6 +8,7 @@ import {
   Package,
   Gem,
   Users,
+  CalendarCheck,
   AlertTriangle,
   ArrowRight,
   Clock,
@@ -55,7 +56,14 @@ export default function AdminDashboardPage() {
             Atelier Analytics & Operations
           </h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/admin/consultations"
+            className="px-3.5 py-2 bg-white text-emerald-950 border border-gold-300 hover:bg-ivory-50 text-xs uppercase tracking-wider font-semibold rounded-sm transition-colors flex items-center gap-1.5 shadow-2xs"
+          >
+            <CalendarCheck className="w-3.5 h-3.5 text-gold-700" />
+            <span>Consultations</span>
+          </Link>
           <Link
             href="/admin/products"
             className="px-4 py-2 bg-emerald-950 text-gold-300 hover:bg-emerald-900 text-xs uppercase tracking-wider font-semibold rounded-sm transition-colors"

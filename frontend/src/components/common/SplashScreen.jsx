@@ -113,7 +113,7 @@ export default function SplashScreen({ onTransitionStart, onComplete }) {
 
         {/* Layer 2: Warm Ivory & Champagne Soft Diffused Central Illumination */}
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[380px] pointer-events-none rounded-full"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[760px] h-[240px] sm:h-[380px] pointer-events-none rounded-full"
           style={{
             background: 'radial-gradient(ellipse 65% 50% at 50% 45%, rgba(255, 235, 190, 0.15) 0%, rgba(245, 215, 145, 0.09) 38%, rgba(180, 20, 40, 0.12) 72%, transparent 100%)',
             filter: 'blur(30px)',
@@ -212,7 +212,7 @@ export default function SplashScreen({ onTransitionStart, onComplete }) {
             className="flex flex-col items-center text-center font-serif font-normal uppercase text-[#D6B36A]"
             style={{ textShadow: '0 2px 12px rgba(0,0,0,0.42), 0 0 24px rgba(214,179,106,0.14)' }}
           >
-            <span className="flex whitespace-nowrap text-[clamp(2.8rem,6.2vw,5.75rem)] leading-[0.94] tracking-[0.20em] sm:tracking-[0.25em]">
+            <span className="flex whitespace-nowrap text-[clamp(1.85rem,7.8vw,5.75rem)] leading-[0.94] tracking-[0.14em] sm:tracking-[0.25em]">
               {'RISHI LAL'.split('').map((letter, index) => (
                 <span
                   aria-hidden="true"
@@ -224,7 +224,7 @@ export default function SplashScreen({ onTransitionStart, onComplete }) {
                 </span>
               ))}
             </span>
-            <span className="mt-3 flex whitespace-nowrap text-[clamp(1.1rem,2.1vw,2rem)] leading-none tracking-[0.38em] sm:mt-4 sm:tracking-[0.48em]">
+            <span className="mt-3 flex whitespace-nowrap text-[clamp(0.85rem,3.4vw,2rem)] leading-none tracking-[0.28em] sm:mt-4 sm:tracking-[0.48em]">
               {'JEWELLERS'.split('').map((letter, index) => (
                 <span
                   aria-hidden="true"
@@ -240,7 +240,7 @@ export default function SplashScreen({ onTransitionStart, onComplete }) {
 
           <div
             aria-hidden="true"
-            className={`relative mt-1 h-px w-56 bg-gradient-to-r from-transparent via-[#D6B36A]/75 to-transparent transition-opacity duration-700 sm:mt-2 sm:w-[26rem] ${wordmarkRevealing ? 'opacity-100' : 'opacity-0'}`}
+            className={`relative mt-1 h-px w-44 bg-gradient-to-r from-transparent via-[#D6B36A]/75 to-transparent transition-opacity duration-700 sm:mt-2 sm:w-[26rem] ${wordmarkRevealing ? 'opacity-100' : 'opacity-0'}`}
           >
             <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[#E4C27B] bg-[#6A1A22]" />
           </div>

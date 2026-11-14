@@ -3,6 +3,12 @@ import Providers from '@/context/Providers';
 import { BRAND_CONFIG } from '@/config/brandConfig';
 import CinematicSequence from '@/components/common/CinematicSequence';
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export const metadata = {
   title: `${BRAND_CONFIG.name} — ${BRAND_CONFIG.tagline}`,
   description:

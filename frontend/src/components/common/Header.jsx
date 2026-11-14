@@ -30,8 +30,11 @@ import {
   Sun,
   Gift,
   Baby,
+  CalendarCheck,
+  ArrowRight,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import ConsultationModal from '@/components/consultation/ConsultationModal';
 import { BRAND_CONFIG } from '@/config/brandConfig';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
@@ -128,6 +131,7 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [consultationModalOpen, setConsultationModalOpen] = useState(false);
   const [barDismissed, setBarDismissed] = useState(false);
   const [announcementIndex, setAnnouncementIndex] = useState(0);
   const [announcementFade, setAnnouncementFade] = useState(true);
@@ -245,8 +249,12 @@ export default function Header() {
           ROW 1: PROMOTIONAL ANNOUNCEMENT BAR (Section 3)
       ═══════════════════════════════════════════════════════════════════ */}
       {!barDismissed && (
-        <div className="bg-[#8B1E2D] text-white px-2 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs tracking-wider border-b border-[#C2AA6A]/20 font-sans">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div
+          className={`bg-[#8B1E2D] text-white px-2.5 sm:px-4 py-1 sm:py-1.5 text-[10px] sm:text-xs tracking-wider border-b border-[#C2AA6A]/20 font-sans ${
+            isScrolled ? 'hidden sm:block' : 'block'
+          }`}
+        >
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-1">
             {/* Left: Trust badge */}
             <div className="hidden sm:flex items-center gap-2 text-[11px] text-white/90 flex-shrink-0">
               <ShieldCheck className="w-3.5 h-3.5 text-[#C2AA6A]" />
@@ -254,14 +262,14 @@ export default function Header() {
             </div>
 
             {/* Center: Rotating announcement */}
-            <div className="flex-1 flex justify-center min-w-0 px-2">
+            <div className="flex-1 flex justify-center min-w-0 px-1 sm:px-2">
               <div
-                className={`flex items-center gap-1.5 font-medium text-[11px] sm:text-xs transition-opacity duration-400 min-w-0 ${
+                className={`flex items-center gap-1.5 font-medium text-[10.5px] sm:text-xs transition-opacity duration-400 min-w-0 max-w-full ${
                   announcementFade ? 'opacity-100' : 'opacity-0'
                 }`}
                 style={{ transitionDuration: '400ms' }}
               >
-                <Sparkles className="w-3 h-3 text-[#C2AA6A] animate-pulse shrink-0" />
+                <Sparkles className="w-3 h-3 text-[#C2AA6A] animate-pulse motion-reduce:animate-none shrink-0" />
                 <span className="tracking-wide text-white truncate">{ANNOUNCEMENT_MESSAGES[announcementIndex]}</span>
               </div>
             </div>
@@ -269,7 +277,7 @@ export default function Header() {
             {/* Right: Close button */}
             <button
               onClick={() => setBarDismissed(true)}
-              className="flex-shrink-0 ml-1 sm:ml-4 p-0.5 text-white/70 hover:text-[#C2AA6A] transition-colors"
+              className="flex-shrink-0 ml-1 sm:ml-4 p-1 min-w-[26px] min-h-[26px] flex items-center justify-center text-white/80 hover:text-[#C2AA6A] transition-colors"
               aria-label="Dismiss announcement bar"
             >
               <X className="w-3.5 h-3.5" />
@@ -283,20 +291,20 @@ export default function Header() {
       ═══════════════════════════════════════════════════════════════════ */}
       <div
         className={`bg-white border-b border-[#E6DFD3] transition-all duration-300 ${
-          isScrolled ? 'py-1.5 sm:py-2 shadow-md shadow-black/5' : 'py-2.5 sm:py-3.5'
+          isScrolled ? 'py-1 sm:py-2 shadow-md shadow-black/5' : 'py-1.5 sm:py-3'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-4">
           {/* LEFT: Brand Logo */}
-          <div className="flex items-center flex-shrink-0 min-w-0">
+          <div className="flex items-center flex-1 min-w-0 lg:flex-initial">
             {/* Mobile hamburger */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-1.5 sm:p-2 mr-1 sm:mr-2 text-[#4A0B13] hover:text-[#C2AA6A] transition-colors shrink-0"
+              className="lg:hidden p-1.5 -ml-1 mr-1 sm:p-2 sm:mr-2 text-[#4A0B13] hover:text-[#C2AA6A] transition-colors shrink-0 flex items-center justify-center"
               aria-label="Open Navigation Menu"
               aria-expanded={mobileMenuOpen}
             >
-              <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
+              <Menu className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
             </button>
 
             <BrandLogo showTagline={!isScrolled} size={isScrolled ? 'sm' : 'md'} />
@@ -328,11 +336,27 @@ export default function Header() {
             {/* Mobile Search Button */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="lg:hidden p-1.5 sm:p-2 text-[#4A0B13] hover:text-[#C2AA6A] transition-colors"
+              className="lg:hidden p-1.5 sm:p-2 text-[#4A0B13] hover:text-[#C2AA6A] transition-colors rounded-full hover:bg-[#F8F5EF] flex items-center justify-center"
               aria-label="Search Catalog"
             >
-              <Search className="w-4 h-4 sm:w-5 sm:h-5" />
+              <Search className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
             </button>
+
+            {/* Meet Our Expert — Luxury Advisory CTA */}
+            <Link
+              href="/meet-our-expert"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                  e.preventDefault();
+                  setConsultationModalOpen(true);
+                }
+              }}
+              className="hidden md:flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider font-sans bg-[#F8F5EF] hover:bg-[#4A0B13] text-[#4A0B13] hover:text-[#F8F5EF] border border-[#C2AA6A]/60 hover:border-[#4A0B13] shadow-2xs hover:shadow-sm transition-all group shrink-0"
+              aria-label="Meet Our Expert Consultation"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#C2AA6A] group-hover:rotate-12 transition-transform shrink-0" />
+              <span>Meet Our Expert</span>
+            </Link>
 
             {/* Precious Metal Rates Link (desktop) */}
             <Link
@@ -348,11 +372,11 @@ export default function Header() {
             <div className="relative" data-account-menu>
               <button
                 onClick={() => setAccountMenuOpen(!accountMenuOpen)}
-                className="flex items-center gap-1.5 p-2 text-[#4A0B13] hover:text-[#C2AA6A] transition-colors rounded-full hover:bg-[#F8F5EF]"
+                className="flex items-center gap-1.5 p-1.5 sm:p-2 text-[#4A0B13] hover:text-[#C2AA6A] transition-colors rounded-full hover:bg-[#F8F5EF]"
                 aria-label="Account Menu"
                 aria-expanded={accountMenuOpen}
               >
-                <User className="w-5 h-5" />
+                <User className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
                 <span className="hidden xl:inline text-xs font-medium">
                   {isAuthenticated ? user?.name?.split(' ')[0] : 'Sign In'}
                 </span>
@@ -360,7 +384,7 @@ export default function Header() {
               </button>
 
               {accountMenuOpen && (
-                <div className="absolute right-0 mt-2 w-56 bg-white border border-gold-300/70 rounded-sm shadow-xl py-2 z-50 text-xs animate-fade-in">
+                <div className="absolute right-0 mt-2 w-[min(14rem,calc(100vw-1rem))] bg-white border border-gold-300/70 rounded-sm shadow-xl py-2 z-50 text-xs animate-fade-in">
                   {isAuthenticated ? (
                     <>
                       <div className="px-4 py-2 border-b border-ivory-200">
@@ -464,12 +488,12 @@ export default function Header() {
             {/* Wishlist Icon */}
             <Link
               href="/account/wishlist"
-              className="relative p-2 text-[#4A0B13] hover:text-[#C2AA6A] transition-colors rounded-full hover:bg-[#F8F5EF]"
+              className="relative p-1.5 sm:p-2 text-[#4A0B13] hover:text-[#C2AA6A] transition-colors rounded-full hover:bg-[#F8F5EF] flex items-center justify-center"
               aria-label="Wishlist"
             >
-              <Heart className="w-5 h-5" />
+              <Heart className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
               {wishlistCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-[#C2AA6A] text-[#4A0B13] text-[10px] font-bold flex items-center justify-center font-sans shadow-xs">
+                <span className="absolute top-0 right-0 sm:top-0.5 sm:right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#C2AA6A] text-[#4A0B13] text-[9px] sm:text-[10px] font-bold flex items-center justify-center font-sans shadow-xs">
                   {wishlistCount}
                 </span>
               )}
@@ -478,12 +502,12 @@ export default function Header() {
             {/* Shopping Bag Icon */}
             <button
               onClick={openCart}
-              className="relative p-2 text-[#4A0B13] hover:text-[#C2AA6A] transition-colors rounded-full hover:bg-[#F8F5EF]"
+              className="relative p-1.5 sm:p-2 text-[#4A0B13] hover:text-[#C2AA6A] transition-colors rounded-full hover:bg-[#F8F5EF] flex items-center justify-center"
               aria-label="Shopping Bag"
             >
-              <ShoppingBag className="w-5 h-5" />
+              <ShoppingBag className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
               {itemCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-[#8B1E2D] text-white border border-[#C2AA6A]/60 text-[10px] font-bold flex items-center justify-center font-sans shadow-xs">
+                <span className="absolute top-0 right-0 sm:top-0.5 sm:right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#8B1E2D] text-white border border-[#C2AA6A]/60 text-[9px] sm:text-[10px] font-bold flex items-center justify-center font-sans shadow-xs">
                   {itemCount}
                 </span>
               )}
@@ -667,6 +691,36 @@ export default function Header() {
 
             {/* Drawer Body */}
             <div className="flex-1 overflow-y-auto p-5 space-y-4 font-serif">
+              {/* Meet Our Expert — Luxury Mobile Banner */}
+              <div className="p-3.5 rounded-sm bg-gradient-to-r from-[#4A0B13] via-[#8B1E2D] to-[#4A0B13] text-white border border-[#C2AA6A]/40 shadow-sm font-sans">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-widest text-[#C2AA6A] font-bold flex items-center gap-1">
+                    <Sparkles className="w-3 h-3 text-[#C2AA6A]" />
+                    Bespoke Advisory
+                  </span>
+                  <span className="text-[9px] bg-[#C2AA6A] text-[#4A0B13] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+                    Complimentary
+                  </span>
+                </div>
+                <p className="mt-1 font-serif text-base font-normal text-[#F8F5EF]">
+                  Meet Our Jewellery Expert
+                </p>
+                <p className="text-[10px] text-white/80 mt-0.5 leading-snug">
+                  Personal guidance for bridal trousseau, diamond solitaires &amp; custom jewellery.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setConsultationModalOpen(true);
+                  }}
+                  className="mt-2.5 w-full py-2 bg-[#C2AA6A] hover:bg-[#D4BE82] text-[#4A0B13] text-[11px] font-bold uppercase tracking-wider rounded-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+                >
+                  <CalendarCheck className="w-3.5 h-3.5" />
+                  <span>Book Free Consultation</span>
+                </button>
+              </div>
+
               <p className="text-[11px] font-sans uppercase tracking-widest text-[#8B1E2D] font-bold">
                 Fine Jewelry Collections
               </p>
@@ -705,6 +759,27 @@ export default function Header() {
                 </div>
               </div>
               <ul className="space-y-3 text-base text-[#4A0B13]">
+                <li className="border-b border-[#E6DFD3] pb-2 mb-2">
+                  <Link
+                    href="/meet-our-expert"
+                    onClick={(e) => {
+                      setMobileMenuOpen(false);
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                        e.preventDefault();
+                        setConsultationModalOpen(true);
+                      }
+                    }}
+                    className="flex items-center justify-between py-1 text-[#8B1E2D] hover:text-[#4A0B13] font-bold"
+                  >
+                    <span className="flex items-center gap-3">
+                      <Sparkles className="w-4 h-4 text-[#C2AA6A]" />
+                      <span className="font-serif">Meet Our Expert</span>
+                    </span>
+                    <span className="text-[10px] bg-[#C2AA6A]/20 text-[#8B1E2D] border border-[#C2AA6A]/50 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider font-sans">
+                      Advisory
+                    </span>
+                  </Link>
+                </li>
                 {NAV_CATEGORIES.map((cat) => {
                   const IconComponent = cat.icon;
                   return (
@@ -772,6 +847,12 @@ export default function Header() {
           </div>
         </div>
       )}
+
+      {/* Meet Our Expert Modal */}
+      <ConsultationModal
+        isOpen={consultationModalOpen}
+        onClose={() => setConsultationModalOpen(false)}
+      />
     </header>
   );
 }

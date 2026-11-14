@@ -50,7 +50,7 @@ export default function GenericBridePage({ config }) {
       {/* ── HERO BANNER ── */}
       <section className="relative w-full overflow-hidden">
         {/* Back Navigation */}
-        <div className="absolute top-4 sm:top-6 left-4 sm:left-8 z-30">
+        <div className="relative z-30 bg-[#240307] px-4 py-2.5 border-b border-[#C2AA6A]/25 sm:bg-transparent sm:border-b-0 sm:p-0 sm:absolute sm:top-6 sm:left-8">
           <Link
             href="/wedding"
             className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-black/60 backdrop-blur-md border border-[#C2AA6A]/60 text-[#F8F5EF] text-[10px] sm:text-xs font-sans tracking-widest uppercase hover:bg-black/80 transition-colors"
@@ -61,7 +61,7 @@ export default function GenericBridePage({ config }) {
         </div>
 
         {/* Main Banner Image */}
-        <div className="relative w-full" style={{ aspectRatio: '16/9', minHeight: '380px', maxHeight: '720px' }}>
+        <div className="relative w-full aspect-[4/3] min-h-[260px] sm:aspect-[16/9] sm:min-h-[420px] max-h-[720px]">
           <SafeImage
             src={bannerImage}
             alt={`${title} – Rishi Lal Jewellers`}
@@ -73,19 +73,19 @@ export default function GenericBridePage({ config }) {
             style={{ objectPosition: imagePosition }}
           />
           {/* Gradient overlay for text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 sm:from-black/50 sm:via-transparent to-transparent pointer-events-none" />
 
           {/* Text Overlay */}
-          <div className="absolute bottom-10 sm:bottom-16 left-6 sm:left-14 z-10 max-w-lg">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 border border-[#C2AA6A]/50 text-[#C2AA6A] text-[10px] uppercase tracking-widest font-sans mb-3">
-              <Crown className="w-3 h-3" />
-              <span>Rishi Lal Jewellers · The Wedding Collection</span>
+          <div className="absolute bottom-5 left-4 right-4 sm:bottom-16 sm:left-14 sm:right-auto z-10 max-w-lg">
+            <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-black/55 border border-[#C2AA6A]/50 text-[#C2AA6A] text-[9px] sm:text-[10px] uppercase tracking-widest font-sans mb-2 sm:mb-3 max-w-full">
+              <Crown className="w-3 h-3 shrink-0" />
+              <span className="truncate">Rishi Lal Jewellers · The Wedding Collection</span>
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-6xl font-normal text-white leading-tight drop-shadow-2xl">
+            <h1 className="font-serif text-2xl sm:text-4xl md:text-6xl font-normal text-white leading-tight drop-shadow-2xl">
               {title}
             </h1>
-            <p className="mt-3 font-serif italic text-sm sm:text-base text-[#F8F5EF]/90 drop-shadow-lg">
+            <p className="mt-1.5 sm:mt-3 font-serif italic text-xs sm:text-base text-[#F8F5EF]/95 drop-shadow-lg line-clamp-2 sm:line-clamp-none">
               {tagline}
             </p>
           </div>

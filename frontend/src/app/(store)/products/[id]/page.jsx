@@ -143,26 +143,26 @@ export default function ProductDetailsPage() {
   };
 
   return (
-    <div className="bg-ivory-50 min-h-screen pb-20">
+    <div className="bg-ivory-50 min-h-screen pb-24 sm:pb-20">
       {/* 1. Breadcrumbs */}
-      <div className="border-b border-gold-200/60 bg-white py-3 px-4 sm:px-6 lg:px-8">
+      <div className="border-b border-gold-200/60 bg-white py-2.5 sm:py-3 px-3 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-sans text-charcoal-500 overflow-x-auto whitespace-nowrap">
           <Link href="/" className="hover:text-emerald-950">Home</Link>
-          <ChevronRight className="w-3 h-3 text-gold-600" />
+          <ChevronRight className="w-3 h-3 text-gold-600 shrink-0" />
           <Link href="/products" className="hover:text-emerald-950">Jewellery</Link>
-          <ChevronRight className="w-3 h-3 text-gold-600" />
+          <ChevronRight className="w-3 h-3 text-gold-600 shrink-0" />
           <Link href={necklaceProduct ? '/necklaces' : `/categories/${product.categorySlug}`} className="hover:text-emerald-950">
             {necklaceProduct ? 'Necklaces' : product.category}
           </Link>
-          <ChevronRight className="w-3 h-3 text-gold-600" />
-          <span className="font-medium text-emerald-950 truncate max-w-xs">{product.name}</span>
+          <ChevronRight className="w-3 h-3 text-gold-600 shrink-0" />
+          <span className="font-medium text-emerald-950 truncate max-w-[160px] sm:max-w-xs">{product.name}</span>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16">
           {/* Left: Multi-Image Gallery */}
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {/* Main Stage Image */}
             <div className="relative aspect-square rounded-sm overflow-hidden bg-white border border-gold-300/60 shadow-sm">
               {product.modelUrl ? (
@@ -173,13 +173,13 @@ export default function ProductDetailsPage() {
                   alt={product.name}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain p-4 transition-all duration-300"
+                  sizes="(max-width: 1024px) 96vw, 50vw"
+                  className="object-contain p-3 sm:p-4 transition-all duration-300"
                   fallbackSrc="/images/placeholder.jpg"
                 />
               )}
 
-              {(product.purity || product.metalType) && <div className="absolute top-4 left-4 bg-white/95 text-[#8B1E2D] text-[11px] font-sans px-3 py-1 rounded-sm border border-[#E6DFD3]">
+              {(product.purity || product.metalType) && <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/95 text-[#8B1E2D] text-[10px] sm:text-[11px] font-sans px-2.5 sm:px-3 py-1 rounded-sm border border-[#E6DFD3]">
                 {product.purity || product.metalType}
               </div>}
               {product.imageType && <div className="absolute bottom-3 left-3 bg-white/95 px-2.5 py-1.5 text-[9px] uppercase tracking-wider text-[#53685D]">{product.imageType}</div>}
@@ -187,12 +187,12 @@ export default function ProductDetailsPage() {
 
             {/* Thumbnail Row */}
             {images.length > 1 && (
-              <div className="flex gap-3 overflow-x-auto pb-2">
+              <div className="flex gap-2.5 sm:gap-3 overflow-x-auto pb-2">
                 {images.map((img, idx) => (
                   <button
                     key={idx}
                     onClick={() => setSelectedImageIndex(idx)}
-                    className={`relative w-20 h-20 rounded-sm overflow-hidden shrink-0 border-2 transition-all ${
+                    className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-sm overflow-hidden shrink-0 border-2 transition-all ${
                       selectedImageIndex === idx
                         ? 'border-gold-500 shadow-sm'
                         : 'border-gold-200/60 opacity-70 hover:opacity-100'
@@ -212,7 +212,7 @@ export default function ProductDetailsPage() {
           </div>
 
           {/* Right: Product Details & Controls */}
-          <div className="flex flex-col space-y-6">
+          <div className="flex flex-col space-y-5 sm:space-y-6">
             <div>
               {/* Category & SKU */}
               <div className="flex items-center justify-between text-xs text-gold-800 font-sans uppercase tracking-widest font-semibold mb-1">
@@ -221,7 +221,7 @@ export default function ProductDetailsPage() {
               </div>
 
               {/* Title */}
-              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-emerald-950 leading-tight">
+              <h1 className="font-serif text-[clamp(1.4rem,6vw,2.25rem)] sm:text-3xl lg:text-4xl font-normal text-emerald-950 leading-tight">
                 {product.name}
               </h1>
 

@@ -118,7 +118,7 @@ export default function PunjabiBridePage() {
           TOP BREADCRUMB & BACK TO WEDDING ALBUM NAVIGATION
       ═══════════════════════════════════════════════════════════════════ */}
       <div className="w-full bg-[#F4EDE2] border-b border-[#C2AA6A]/30 py-3 sm:py-3.5 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-sm">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs sm:text-sm">
           <Link
             href="/wedding"
             className="inline-flex items-center gap-2 text-[#540D1D] hover:text-[#8B1E2D] font-sans font-medium tracking-wide transition-colors group"
@@ -126,7 +126,7 @@ export default function PunjabiBridePage() {
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-[#C2AA6A]" />
             <span>Return to Wedding Album</span>
           </Link>
-          <div className="flex items-center gap-2 text-[11px] font-sans text-[#7A6355] uppercase tracking-widest">
+          <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-sans text-[#7A6355] uppercase tracking-widest">
             <Crown className="w-3.5 h-3.5 text-[#C2AA6A]" />
             <span>Royal Punjab Celebrations</span>
           </div>
@@ -155,7 +155,7 @@ export default function PunjabiBridePage() {
           </div>
 
           {/* Exact Attached Image in Original 16:9 Aspect Ratio */}
-          <div className="relative w-full aspect-[728/410] sm:aspect-[16/9] min-h-[260px] sm:min-h-[420px] md:min-h-[500px] lg:min-h-[580px] xl:min-h-[660px]">
+          <div className="relative w-full aspect-[728/410] sm:aspect-[16/9] sm:min-h-[420px] md:min-h-[500px] lg:min-h-[580px] xl:min-h-[660px]">
             <SafeImage
               src="/images/wedding/punjabi_bride_banner.png"
               alt="Punjabi Bride - Vibrant Traditions & Timeless Elegance by Rishi Lal Jewellers"
@@ -301,8 +301,8 @@ export default function PunjabiBridePage() {
         </div>
 
         {/* Category Tabs */}
-        <div className="mb-10 flex items-center justify-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-full bg-white border border-[#D8C7B0]/60 shadow-sm max-w-full overflow-x-auto">
+        <div className="mb-8 sm:mb-10 flex items-center justify-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl sm:rounded-full bg-white border border-[#D8C7B0]/60 shadow-sm max-w-full">
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               return (
@@ -310,7 +310,7 @@ export default function PunjabiBridePage() {
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`
-                    px-5 py-2.5 rounded-full text-xs font-sans tracking-wider transition-all whitespace-nowrap cursor-pointer
+                    px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-sans tracking-wider transition-all whitespace-nowrap cursor-pointer
                     ${
                       isSelected
                         ? 'bg-[#540D1D] text-white font-semibold shadow-xs'
@@ -326,7 +326,7 @@ export default function PunjabiBridePage() {
         </div>
 
         {/* Count & Status */}
-        <div className="mb-6 flex items-center justify-between text-xs sm:text-sm font-sans text-[#735C4A] border-b border-[#D8C7B0]/40 pb-3">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-sans text-[#735C4A] border-b border-[#D8C7B0]/40 pb-3">
           <span>
             Showing <strong className="text-[#3B0712]">{filteredProducts.length}</strong> heirloom designs for{' '}
             <span className="text-[#540D1D] font-serif font-medium">Punjabi Bride</span>

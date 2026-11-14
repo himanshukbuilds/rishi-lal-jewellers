@@ -55,6 +55,8 @@ const CAMPAIGN_SLIDES = [
     ctaClass: 'bg-[#C2AA6A] hover:bg-[#D8C596] text-[#4A0B13] font-semibold shadow-gold-glow',
     image: '/images/banners/wedding-homepage-hero.jpg',
     imageAlt: 'Rishi Lal Jewellers Wedding Collection - Exquisite bridal jewellery crafted to make your most special moments unforgettable',
+    mobilePosClass: 'object-[12%_18%] scale-[2.04] origin-[18%_24%] md:scale-100 md:origin-center',
+    mobileVignetteColor: 'from-[#2D1A10]/65',
     features: [],
   },
   {
@@ -74,6 +76,8 @@ const CAMPAIGN_SLIDES = [
     ctaClass: 'bg-[#FFFFFF] hover:bg-[#F8F5EF] text-[#000000] font-semibold border border-[#C2AA6A]/40 shadow-lg',
     image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1600&q=85',
     imageAlt: 'Breathtaking 1.50 carat solitaire diamond ring in 18KT white gold',
+    mobilePosClass: 'object-[center_56%] md:object-center',
+    mobileVignetteColor: 'from-[#0A0A0A]/65',
     features: [
       { icon: Gem, text: 'Natural Conflict-Free Solitaires' },
       { icon: ShieldCheck, text: 'Lifetime Buyback Guarantee' },
@@ -98,6 +102,8 @@ const CAMPAIGN_SLIDES = [
     ctaClass: 'bg-[#C2AA6A] hover:bg-[#D8C596] text-[#0B2014] font-semibold shadow-gold-glow',
     image: '/images/banners/everyday-elegance-banner.jpg',
     imageAlt: 'Everyday Elegance - Timeless Jewellery for Every Occasion by Rishi Lal Jewellers',
+    mobilePosClass: 'object-[100%_46%] scale-[1.80] origin-[98%_48%] md:scale-100 md:origin-center',
+    mobileVignetteColor: 'from-[#04150D]/70',
     features: [
       { icon: Award, text: 'Certified Purity' },
       { icon: ShieldCheck, text: 'Trusted Since Years' },
@@ -124,6 +130,8 @@ const CAMPAIGN_SLIDES = [
     noVignette: true,
     noWatermark: true,
     objectPosition: 'object-center',
+    mobilePosClass: 'object-[center_48%] md:object-center',
+    mobileVignetteColor: 'from-[#4A0B13]/45',
     features: [
       { icon: Sparkles, text: 'Tarnish-Resistant Solid Gold' },
       { icon: RotateCcw, text: '15-Day Exchange Privileges' },
@@ -145,7 +153,9 @@ const CAMPAIGN_SLIDES = [
     subtextColor: 'text-[#FAF2F0]/90',
     ctaClass: 'bg-[#C2AA6A] hover:bg-[#D8C596] text-[#4A0B13] font-semibold shadow-gold-glow',
     image: 'https://images.unsplash.com/photo-1598560917505-59a3ad559071?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'Artisanal Colombian emerald pendant and luxury jewelry presentation casket',
+    imageAlt: 'Artisanal diamond halo pendant and box chain gift presentation',
+    mobilePosClass: 'object-[56%_96%] md:object-center',
+    mobileVignetteColor: 'from-[#28151B]/55',
     features: [
       { icon: Sparkles, text: 'Complimentary Velvet Packaging' },
       { icon: Truck, text: 'Personalized Gift Messaging' },
@@ -167,7 +177,9 @@ const CAMPAIGN_SLIDES = [
     subtextColor: 'text-[#F8F5EF]/90',
     ctaClass: 'bg-[#C2AA6A] hover:bg-[#D8C596] text-[#4A0B13] font-semibold shadow-gold-glow',
     image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'Royal temple kadas and heritage gold bangles in festive lighting',
+    imageAlt: 'Lustrous pearl strand necklace presented in a crimson velvet jewelry box',
+    mobilePosClass: 'object-[56%_45%] md:object-center',
+    mobileVignetteColor: 'from-[#2D050B]/55',
     features: [
       { icon: ShieldCheck, text: 'Bureau of Indian Standards Certified' },
       { icon: Award, text: 'Generational Craftsmanship' },
@@ -253,7 +265,7 @@ export default function HeroCarousel() {
 
   return (
     <section
-      className="relative w-full bg-[#F8F5EF] pt-3 pb-6 sm:pt-4 sm:pb-8 overflow-hidden select-none"
+      className="relative w-full bg-[#F8F5EF] pt-2.5 pb-3 sm:pt-4 sm:pb-6 overflow-hidden select-none"
       aria-label="Promotional Carousel"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -262,7 +274,7 @@ export default function HeroCarousel() {
           MAIN CAROUSEL TRACK WITH TANISHQ-INSPIRED PEEK EFFECT
           Desktop: Active banner is centered at ~88% width, 
                    with ~6% preview of previous and next cards.
-          Mobile: Single 100% card view with zero horizontal overflow.
+          Mobile: Unified card composition (24px–32px total horizontal inset).
       ═══════════════════════════════════════════════════════════════════ */}
       <div
         ref={containerRef}
@@ -285,7 +297,7 @@ export default function HeroCarousel() {
             return (
               <div
                 key={slide.id}
-                className="carousel-slide flex-shrink-0 px-1 sm:px-2 md:px-3 lg:px-3.5 transition-all duration-700"
+                className="carousel-slide flex-shrink-0 px-3 sm:px-4 md:px-3.5 transition-all duration-700"
                 aria-hidden={!isActive}
               >
                 {/* ═════════════════════════════════════════════════════════
@@ -293,95 +305,158 @@ export default function HeroCarousel() {
                 ═════════════════════════════════════════════════════════ */}
                 <div
                   className={`
-                    relative w-full overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-3xl
+                    relative w-full h-full flex flex-col overflow-hidden rounded-2xl lg:rounded-3xl
                     bg-gradient-to-r ${slide.bgGradient}
                     border ${slide.cardBorder}
+                    md:min-h-[420px] lg:min-h-[460px]
                     transition-all duration-700
                     ${
                       isActive
-                        ? 'opacity-100 scale-100 shadow-[0_20px_50px_rgba(0,0,0,0.25)] ring-1 ring-gold-400/20'
-                        : 'opacity-50 scale-[0.97] hover:opacity-75 blur-[0.3px]'
+                        ? 'opacity-100 scale-100 shadow-[0_14px_34px_rgba(0,0,0,0.2)] md:shadow-[0_20px_50px_rgba(0,0,0,0.25)] ring-1 ring-gold-400/20'
+                        : 'opacity-50 scale-[0.97] hover:opacity-75 md:blur-[0.3px]'
                     }
                   `}
-                  style={{
-                    minHeight: '340px',
-                  }}
                 >
-                  {/* ═══════ FULLBLEED EDITORIAL BANNER LAYOUT (slides 1, 3) ═══════ */}
-                  {slide.layout === 'fullbleed' ? (
+                  {/* ═══════ MOBILE FIRST CARD LAYOUT (< 768px) — UNIFIED FOR ALL 6 SLIDES ═══════ */}
+                  <div className="md:hidden flex-1 flex flex-col">
+                    {/* Compact Luxury Text Section (20px padding) */}
+                    <div className="p-5 pb-4 text-ivory-50 shrink-0">
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <span className="w-1.5 h-1.5 rotate-45 bg-gold-400 inline-block shrink-0" />
+                        <span className="font-sans text-[10px] uppercase tracking-[0.18em] font-semibold text-gold-300 truncate">
+                          {slide.badge}
+                        </span>
+                      </div>
+
+                      <p className={`font-sans text-[10.5px] font-bold uppercase tracking-[0.16em] mb-1 ${slide.tagColor}`}>
+                        {slide.tag}
+                      </p>
+
+                      <h2 className={`font-serif text-[clamp(1.25rem,5.4vw,1.65rem)] font-normal leading-[1.15] tracking-tight ${slide.titleColor}`}>
+                        {slide.headline}
+                      </h2>
+
+                      <div className="w-10 h-0.5 bg-gradient-to-r from-gold-400 to-transparent my-2" />
+
+                      <p className={`font-sans text-[clamp(0.84rem,3.9vw,0.96rem)] font-light leading-[1.45] ${slide.subtextColor}`}>
+                        {slide.subtext}
+                      </p>
+
+                      <div className="mt-3.5">
+                        <Link
+                          href={slide.ctaLink}
+                          className={`
+                            inline-flex w-fit items-center gap-2 px-5 py-2.5
+                            text-[11px] uppercase tracking-[0.14em] font-bold rounded-full
+                            transition-all duration-300 group
+                            ${slide.ctaClass}
+                          `}
+                        >
+                          <span>{slide.cta}</span>
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                      </div>
+                    </div>
+
+                    {/* Dedicated Responsive Jewellery Image Area Directly Beneath Text */}
                     <Link
                       href={slide.ctaLink}
-                      className="block relative w-full h-[340px] sm:h-[380px] md:h-[420px] lg:h-[460px] cursor-pointer group overflow-hidden"
-                      aria-label={slide.cta || 'Explore Collections'}
+                      aria-label={slide.cta || slide.headline}
+                      className="relative block w-full aspect-[16/11] flex-1 min-h-[195px] overflow-hidden"
                     >
-                      {/* Ambient luxury backdrop that fills the entire card container with matching tone without duplicate network requests */}
-                      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                        <div className={`absolute inset-0 bg-gradient-to-r ${slide.bgGradient} opacity-90`} />
-                        <div className={`absolute inset-0 ${slide.ambientOverlay || 'bg-gradient-to-r from-[#200A10]/50 via-transparent to-[#200A10]/50'}`} />
-                        <div className="absolute inset-0 bg-black/10" />
-                      </div>
-
-                      {/* Main sharp, pixel-perfect bridal banner image with zero distortion and zero cut-off */}
-                      <div className="relative z-10 w-full h-full flex items-center justify-center">
-                        <Image
-                          src={slide.image}
-                          alt={slide.imageAlt}
-                          fill
-                          priority={index === 0}
-                          sizes="(max-width: 640px) 100vw, (max-width: 1200px) 90vw, 1400px"
-                          quality={85}
-                          className={`
-                            object-contain object-center
-                            transition-transform duration-[1.2s] ease-out
-                            ${isActive ? 'scale-100' : 'scale-[0.99]'}
-                          `}
-                        />
-                      </div>
-
-                      {/* Subtle golden shimmer hover border accent */}
-                      <div className="absolute inset-0 border border-[#C2AA6A]/20 rounded-xl sm:rounded-2xl lg:rounded-3xl pointer-events-none group-hover:border-[#C2AA6A]/50 transition-colors duration-500" />
+                      <Image
+                        src={slide.image}
+                        alt={slide.imageAlt}
+                        fill
+                        priority={index === 0}
+                        loading="eager"
+                        sizes="(max-width: 767px) 94vw, 55vw"
+                        quality={85}
+                        className={`object-cover ${slide.mobilePosClass || 'object-center'}`}
+                      />
+                      <div
+                        className={`pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b ${slide.mobileVignetteColor || 'from-black/50'} to-transparent`}
+                        aria-hidden="true"
+                      />
                     </Link>
+                  </div>
+
+                  {/* ═══════ DESKTOP & TABLET LAYOUTS (>= 768px) ═══════ */}
+                  {slide.layout === 'fullbleed' ? (
+                      <Link
+                        href={slide.ctaLink}
+                        className="hidden md:block relative flex-1 w-full min-h-[420px] lg:min-h-[460px] cursor-pointer group overflow-hidden"
+                        aria-label={slide.cta || 'Explore Collections'}
+                      >
+                        {/* Ambient luxury backdrop that fills the entire card container with matching tone without duplicate network requests */}
+                        <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+                          <div className={`absolute inset-0 bg-gradient-to-r ${slide.bgGradient} opacity-90`} />
+                          <div className={`absolute inset-0 ${slide.ambientOverlay || 'bg-gradient-to-r from-[#200A10]/50 via-transparent to-[#200A10]/50'}`} />
+                          <div className="absolute inset-0 bg-black/10" />
+                        </div>
+
+                        {/* Main sharp, pixel-perfect bridal banner image with zero distortion and zero cut-off */}
+                        <div className="relative z-10 w-full h-full flex items-center justify-center">
+                          <Image
+                            src={slide.image}
+                            alt={slide.imageAlt}
+                            fill
+                            priority={index === 0}
+                            loading="eager"
+                            sizes="(max-width: 1200px) 90vw, 1400px"
+                            quality={85}
+                            className={`
+                              object-contain object-center
+                              transition-transform duration-[1.2s] ease-out
+                              ${isActive ? 'scale-100' : 'scale-[0.99]'}
+                            `}
+                          />
+                        </div>
+
+                        {/* Subtle golden shimmer hover border accent */}
+                        <div className="absolute inset-0 border border-[#C2AA6A]/20 rounded-2xl lg:rounded-3xl pointer-events-none group-hover:border-[#C2AA6A]/50 transition-colors duration-500" />
+                      </Link>
                   ) : (
-                  /* ═══════ ORIGINAL SPLIT LAYOUT (slides 2–6) ═══════ */
-                  <div className="flex flex-col md:flex-row items-stretch min-h-[340px] sm:min-h-[380px] md:min-h-[420px] lg:min-h-[460px]">
+                  /* ═══════ SPLIT DESKTOP LAYOUT (slides 2, 4, 5, 6) ═══════ */
+                  <div className="hidden md:flex flex-1 flex-row items-stretch md:min-h-[420px] lg:min-h-[460px]">
                     {/* ──────────────────────────────────────────────────
                         LEFT / CONTENT COLUMN (Editorial Copy & CTAs)
                     ────────────────────────────────────────────────── */}
-                    <div className="relative z-10 flex flex-col justify-between w-full md:w-[48%] lg:w-[45%] p-4 sm:p-6 md:p-10 lg:p-12 text-ivory-50">
+                    <div className="relative z-10 flex flex-col justify-between w-full md:w-[48%] lg:w-[45%] p-8 md:p-10 lg:p-12 text-ivory-50 shrink-0">
                       <div>
                         {/* Top Badge (Tanishq 'A Tata Product' inspired luxury mark) */}
-                        <div className="flex items-center gap-2 mb-2 sm:mb-4">
+                        <div className="flex items-center gap-2 mb-4">
                           <span className="w-1.5 h-1.5 rotate-45 bg-gold-400 inline-block" />
-                          <span className="font-sans text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] font-semibold text-gold-300">
+                          <span className="font-sans text-xs uppercase tracking-[0.28em] font-semibold text-gold-300">
                             {slide.badge}
                           </span>
                         </div>
 
                         {/* Campaign Subtitle Tag */}
-                        <p className={`font-sans text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] mb-1.5 sm:mb-2 ${slide.tagColor}`}>
+                        <p className={`font-sans text-xs font-bold uppercase tracking-[0.2em] mb-2 ${slide.tagColor}`}>
                           {slide.tag}
                         </p>
 
                         {/* Grand Editorial Headline */}
-                        <h2 className={`font-serif text-xl sm:text-2xl md:text-3xl lg:text-5xl font-normal leading-tight md:leading-[1.08] tracking-tight ${slide.titleColor}`}>
+                        <h2 className={`font-serif text-3xl lg:text-5xl font-normal leading-[1.08] tracking-tight ${slide.titleColor}`}>
                           {slide.headline}
                         </h2>
 
                         {/* Thin Gold Dividing Accent */}
-                        <div className="w-10 sm:w-16 h-0.5 bg-gradient-to-r from-gold-400 to-transparent my-2.5 sm:my-4" />
+                        <div className="w-16 h-0.5 bg-gradient-to-r from-gold-400 to-transparent my-4" />
 
                         {/* Subtext description */}
-                        <p className={`font-sans text-[11px] sm:text-xs md:text-sm font-light leading-relaxed max-w-md ${slide.subtextColor}`}>
+                        <p className={`font-sans text-xs md:text-sm font-light leading-relaxed max-w-md ${slide.subtextColor}`}>
                           {slide.subtext}
                         </p>
 
                         {/* Call to Action Button */}
-                        <div className="mt-4 sm:mt-6 lg:mt-8 flex items-center gap-4">
+                        <div className="mt-6 lg:mt-8 flex items-center gap-4">
                           <Link
                             href={slide.ctaLink}
                             className={`
-                              inline-flex items-center gap-2 px-5 sm:px-8 py-2.5 sm:py-3.5
-                              text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-bold rounded-full
+                              inline-flex items-center gap-2 px-8 py-3.5
+                              text-xs uppercase tracking-[0.2em] font-bold rounded-full
                               transition-all duration-300 group
                               ${slide.ctaClass}
                             `}
@@ -393,7 +468,7 @@ export default function HeroCarousel() {
                       </div>
 
                       {/* Integrated Trust Feature Badges (Tanishq bottom pill-strip inspired) */}
-                      <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-white/10 hidden sm:flex items-center gap-4 text-[11px] font-sans text-ivory-200/80">
+                      <div className="pt-6 mt-6 border-t border-white/10 flex items-center gap-4 text-[11px] font-sans text-ivory-200/80">
                         {slide.features.map((feat, fIdx) => {
                           const IconComp = feat.icon;
                           return (
@@ -410,24 +485,14 @@ export default function HeroCarousel() {
                         RIGHT / PHOTOGRAPHY COLUMN
                         High-fashion jewelry model visual with seamless blend
                     ────────────────────────────────────────────────── */}
-                    <div className="relative w-full md:w-[52%] lg:w-[55%] min-h-[220px] md:min-h-full overflow-hidden">
+                    <div className="relative md:w-[52%] lg:w-[55%] md:min-h-full overflow-hidden">
                       {!slide.noVignette && (
-                        <>
-                          {/* Gradient Vignette to merge image smoothly with the left dark background */}
                           <div
-                            className="absolute inset-0 z-10 pointer-events-none hidden md:block"
+                            className="absolute inset-0 z-10 pointer-events-none"
                             style={{
                               background: `linear-gradient(to right, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.6) 25%, transparent 60%)`,
                             }}
                           />
-                          {/* Mobile bottom-to-top gradient for legibility */}
-                          <div
-                            className="absolute inset-0 z-10 pointer-events-none md:hidden"
-                            style={{
-                              background: `linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.4) 50%, transparent 100%)`,
-                            }}
-                          />
-                        </>
                       )}
 
                       <Image
@@ -435,8 +500,9 @@ export default function HeroCarousel() {
                         alt={slide.imageAlt}
                         fill
                         priority={index === 0}
+                        loading="eager"
                         quality={85}
-                        sizes="(max-width: 768px) 100vw, 55vw"
+                        sizes="55vw"
                         className={`object-cover ${slide.objectPosition || 'object-center'} transition-transform duration-1000 ease-out hover:scale-105`}
                       />
 
@@ -497,18 +563,18 @@ export default function HeroCarousel() {
       </div>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          BOTTOM CONTROLS BAR: TANISHQ-INSPIRED DIAMOND PAGINATION + COUNTER
+          BOTTOM CONTROLS BAR: COMPACT LUXURY PAGINATION + COUNTER
       ═══════════════════════════════════════════════════════════════════ */}
-      <div className="max-w-7xl mx-auto px-4 mt-5 sm:mt-6 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 mt-2.5 sm:mt-5 flex items-center justify-between gap-2">
         {/* Slide Counter (e.g., 01 / 06) */}
-        <div className="font-serif text-xs sm:text-sm tracking-widest text-[#4A0B13] font-semibold flex items-center gap-1.5">
+        <div className="font-serif text-[11px] sm:text-sm tracking-widest text-[#4A0B13] font-semibold flex items-center gap-1 sm:gap-1.5 shrink-0">
           <span className="text-[#C2AA6A] font-bold">0{currentSlide + 1}</span>
           <span className="text-charcoal-400">/</span>
           <span className="text-charcoal-500">0{totalSlides}</span>
         </div>
 
         {/* Diamond Pagination Indicators */}
-        <div className="flex items-center gap-3 sm:gap-3.5" role="tablist" aria-label="Campaign slides">
+        <div className="flex items-center gap-0.5 sm:gap-3" role="tablist" aria-label="Campaign slides">
           {CAMPAIGN_SLIDES.map((slide, idx) => {
             const isSelected = idx === currentSlide;
             return (
@@ -525,8 +591,8 @@ export default function HeroCarousel() {
                     block transition-all duration-500 ease-out rotate-45
                     ${
                       isSelected
-                        ? 'w-3 h-3 sm:w-3.5 sm:h-3.5 bg-[#C2AA6A] shadow-[0_0_10px_rgba(194,170,106,0.6)] ring-2 ring-[#C2AA6A]/40'
-                        : 'w-2 h-2 sm:w-2.5 sm:h-2.5 bg-charcoal-300/60 hover:bg-[#C2AA6A]/70'
+                        ? 'w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-[#C2AA6A] shadow-[0_0_10px_rgba(194,170,106,0.6)] ring-2 ring-[#C2AA6A]/40'
+                        : 'w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 bg-[#4A0B13]/25 hover:bg-[#C2AA6A]/70'
                     }
                   `}
                 />
@@ -536,7 +602,7 @@ export default function HeroCarousel() {
         </div>
 
         {/* 30-Second Autoplay Status & Pause/Resume Control */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setIsPaused(!isPaused)}
             className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#C2AA6A]/40 text-[10px] uppercase font-sans tracking-wider text-charcoal-600 hover:text-[#4A0B13] hover:border-[#C2AA6A] transition-all shadow-xs"
@@ -559,7 +625,7 @@ export default function HeroCarousel() {
       </div>
 
       {/* 30-Second Animated Progress Bar */}
-      <div className="max-w-xs mx-auto mt-2 h-0.5 bg-[#C2AA6A]/25 rounded-full overflow-hidden">
+      <div className="max-w-[180px] sm:max-w-xs mx-auto mt-1.5 h-0.5 bg-[#C2AA6A]/25 rounded-full overflow-hidden">
         <div
           key={progressKey}
           className={`h-full bg-gradient-to-r from-[#C2AA6A] to-[#D8C596] ${isPaused ? 'opacity-40' : 'animate-carousel-progress'}`}

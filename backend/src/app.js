@@ -13,6 +13,7 @@ const couponRoutes = require('./routes/couponRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const chatRoutes = require('./routes/chatRoutes');
 const marketPriceRoutes = require('./routes/marketPriceRoutes');
+const consultationRoutes = require('./routes/consultationRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -119,6 +120,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/market-prices', marketPriceRoutes);
 app.use('/api/metal-prices', marketPriceRoutes);
+app.use('/api/consultations', consultationRoutes);
 
 // 404 Route Handler
 app.use('*', (req, res) => {
