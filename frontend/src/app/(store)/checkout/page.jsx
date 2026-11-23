@@ -17,6 +17,7 @@ import {
   Info,
   CheckCircle2,
   AlertCircle,
+  Truck,
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
@@ -40,7 +41,7 @@ const checkoutSchema = z.object({
   city: z.string().min(2, 'Please enter your city'),
   state: z.string().min(2, 'Please select your state'),
   postalCode: z.string().regex(/^\d{6}$/, 'Please enter a valid 6-digit Indian PIN code'),
-  paymentMethod: z.enum(['card', 'upi', 'cod']),
+  paymentMethod: z.enum(['card', 'upi', 'cod']).default('cod'),
   notes: z.string().optional(),
 });
 
@@ -63,7 +64,7 @@ export default function CheckoutPage() {
   const { cartItems, subtotal, tax, discount, total, coupon, clearCart } = useCart();
   const { user, isAuthenticated } = useAuth();
 
-  const [paymentMethod, setPaymentMethod] = useState('card');
+  const [paymentMethod, setPaymentMethod] = useState('cod');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState(null);
 
@@ -84,7 +85,7 @@ export default function CheckoutPage() {
       city: user?.addresses?.[0]?.city || '',
       state: user?.addresses?.[0]?.state || 'Maharashtra',
       postalCode: user?.addresses?.[0]?.postalCode || '',
-      paymentMethod: 'card',
+      paymentMethod: 'cod',
       notes: '',
     },
   });
@@ -502,18 +503,31 @@ export default function CheckoutPage() {
 
               {/* Step 3: Payment Method */}
               <div className="bg-white p-4 sm:p-6 rounded-sm border border-gold-300/50 shadow-sm space-y-4">
-                <div className="pb-3 border-b border-gold-200">
+                <div className="pb-3 border-b border-gold-200 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-serif text-lg font-semibold text-emerald-950 flex items-center gap-2">
                     <span className="w-6 h-6 rounded-full bg-emerald-950 text-gold-300 text-xs flex items-center justify-center font-sans font-bold">
                       3
                     </span>
-                    <span>Secure Payment Method (Razorpay)</span>
+                    <span>Payment Method</span>
                   </h2>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-sans font-medium bg-gold-100/70 text-emerald-950 border border-gold-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 animate-pulse"></span>
+                    Cash on Delivery Active
+                  </span>
                 </div>
 
-                {/* Payment Option Radios */}
+                {/* Notice & Payment Option */}
                 <div className="space-y-3">
-                  {/* Card Option via Razorpay */}
+                  {/*
+                    NOTE: Online Payment Methods (Credit/Debit Cards, UPI, Netbanking via Razorpay)
+                    are temporarily paused by business policy.
+                    To re-enable online payments:
+                    1. Uncomment the Card and UPI blocks below.
+                    2. In backend/.env, set ENABLE_ONLINE_PAYMENTS=true.
+                  */}
+
+                  {/*
+                  // TEMPORARILY DISABLED: Card Option via Razorpay
                   <label
                     className={`block p-4 rounded-sm border cursor-pointer transition-all ${
                       paymentMethod === 'card'
@@ -544,7 +558,7 @@ export default function CheckoutPage() {
                     </div>
                   </label>
 
-                  {/* UPI Option via Razorpay */}
+                  // TEMPORARILY DISABLED: UPI Option via Razorpay
                   <label
                     className={`block p-4 rounded-sm border cursor-pointer transition-all ${
                       paymentMethod === 'upi'
@@ -572,32 +586,45 @@ export default function CheckoutPage() {
                       </div>
                     </div>
                   </label>
+                  */}
 
-                  {/* Cash on Delivery */}
-                  <label
-                    className={`block p-4 rounded-sm border cursor-pointer transition-all ${
-                      paymentMethod === 'cod'
-                        ? 'border-gold-500 bg-gold-50/40 shadow-sm'
-                        : 'border-gold-200 hover:border-gold-300'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
+                  {/* Cash on Delivery (Active & Default) */}
+                  <label className="block p-4 sm:p-5 rounded-sm border-2 border-gold-500 bg-gradient-to-br from-gold-50/60 to-ivory-50 shadow-sm cursor-pointer transition-all">
+                    <div className="flex items-start gap-3.5">
                       <input
                         type="radio"
                         value="cod"
                         {...register('paymentMethod')}
-                        checked={paymentMethod === 'cod'}
-                        onChange={() => setPaymentMethod('cod')}
-                        className="text-gold-600 focus:ring-gold-500"
+                        checked={true}
+                        readOnly
+                        className="mt-1 text-gold-600 focus:ring-gold-500 h-4 w-4"
                       />
-                      <Banknote className="w-5 h-5 text-emerald-950" />
-                      <div>
-                        <span className="font-serif text-sm font-semibold text-emerald-950 block">
-                          Pay on Armored Delivery (Cash / POS)
-                        </span>
-                        <span className="text-[11px] text-charcoal-500 font-sans">
-                          Verify government HUID hallmark and seal with courier before payment
-                        </span>
+                      <div className="p-2 rounded-full bg-emerald-950 text-gold-300 shrink-0">
+                        <Banknote className="w-5 h-5" />
+                      </div>
+                      <div className="space-y-1.5 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-1">
+                          <span className="font-serif text-sm sm:text-base font-semibold text-emerald-950 block">
+                            Cash on Armored Delivery (COD / POS)
+                          </span>
+                          <span className="text-[10px] uppercase tracking-wider font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                            Guaranteed Safe
+                          </span>
+                        </div>
+                        <p className="text-xs text-charcoal-600 font-sans leading-relaxed">
+                          Pay upon physical receipt. Verify your tamper-evident security seal, luxury gift box, and official BIS HUID Hallmark card with our insured armored courier before paying.
+                        </p>
+                        <div className="pt-2 flex flex-wrap gap-2 text-[11px] text-charcoal-500 font-sans">
+                          <span className="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border border-gold-200 text-charcoal-700">
+                            ✓ Zero Advance Payment
+                          </span>
+                          <span className="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border border-gold-200 text-charcoal-700">
+                            ✓ Insured Transit
+                          </span>
+                          <span className="inline-flex items-center gap-1 bg-white px-2 py-1 rounded border border-gold-200 text-charcoal-700">
+                            ✓ Cash or Handheld POS
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </label>
@@ -670,14 +697,14 @@ export default function CheckoutPage() {
                     disabled={isSubmitting}
                     className="w-full py-4 bg-[#8B1E2D] hover:bg-[#4A0B13] text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-sm transition-all duration-300 shadow-sm flex items-center justify-center gap-2 border border-[#C2AA6A]/40 disabled:opacity-50"
                   >
-                    <Lock className="w-3.5 h-3.5" />
-                    <span>{isSubmitting ? 'Securing Transaction...' : 'Pay & Confirm Order'}</span>
+                    <Truck className="w-4 h-4 text-[#C2AA6A]" />
+                    <span>{isSubmitting ? 'Confirming Order...' : 'Place Cash on Delivery Order'}</span>
                   </button>
                 </div>
 
                 <div className="pt-3 text-[10px] text-charcoal-500 text-center font-sans space-y-1">
-                  <p>🔒 256-Bit SSL Armored Encryption via Razorpay</p>
-                  <p>100% Insured Delivery with Government HUID Hallmark Certification</p>
+                  <p>🛡️ 100% Insured Armored Delivery with Government HUID Hallmark Certification</p>
+                  <p>Pay securely with cash or card to the courier upon physical inspection</p>
                 </div>
               </div>
             </div>

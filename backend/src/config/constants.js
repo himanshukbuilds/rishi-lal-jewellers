@@ -15,13 +15,17 @@ module.exports = {
   GOLDAPI_KEY: process.env.GOLDAPI_KEY,
   RAPAPORT_CLIENT_ID: process.env.RAPAPORT_CLIENT_ID,
   RAPAPORT_CLIENT_SECRET: process.env.RAPAPORT_CLIENT_SECRET,
+  // Payment Gateway Configuration
+  // When false (default), checkout operates exclusively on Cash on Delivery (COD).
+  // Set ENABLE_ONLINE_PAYMENTS=true in .env to re-activate Razorpay / Cards / UPI.
+  ENABLE_ONLINE_PAYMENTS: process.env.ENABLE_ONLINE_PAYMENTS === 'true',
+  ADMIN_ACCOUNT: {
+    email: (process.env.ADMIN_EMAIL || 'admin@rishilaljewellers.com').toLowerCase(),
+    password: process.env.ADMIN_PASSWORD,
+    name: process.env.ADMIN_NAME || 'Rishi Lal Master Administrator',
+    role: 'admin'
+  },
   DEMO_ACCOUNTS: {
-    ADMIN: {
-      email: 'admin@rishilaljewellers.demo',
-      password: 'Admin@123',
-      name: 'Rishi Lal Head Curator',
-      role: 'admin'
-    },
     CUSTOMER: {
       email: 'customer@rishilaljewellers.demo',
       password: 'Customer@123',

@@ -23,7 +23,6 @@ export default function AdminLoginPage() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(adminLoginSchema),
@@ -37,11 +36,6 @@ export default function AdminLoginPage() {
     } catch (err) {
       setAuthError(err.message || 'Access Forbidden: Invalid administrator credentials.');
     }
-  };
-
-  const handleFillDemoAdmin = () => {
-    setValue('email', 'admin@rishilaljewellers.demo');
-    setValue('password', 'Admin@123');
   };
 
   return (
@@ -59,19 +53,12 @@ export default function AdminLoginPage() {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-emerald-900/90 py-8 px-6 shadow-2xl sm:rounded-sm sm:px-10 border border-gold-400/30 backdrop-blur-md">
-          {/* Demo Admin Autofill Pill */}
-          <div className="mb-6 p-3.5 bg-emerald-950/80 rounded-sm border border-gold-400/40 flex items-center justify-between text-xs">
-            <div>
-              <span className="font-bold text-gold-300 block">Faculty Evaluation Admin:</span>
-              <span className="text-[11px] text-ivory-300/80 font-mono">admin@rishilaljewellers.demo</span>
-            </div>
-            <button
-              type="button"
-              onClick={handleFillDemoAdmin}
-              className="px-3 py-1 bg-gold-500 hover:bg-gold-400 text-emerald-950 text-[11px] font-semibold uppercase tracking-wider rounded-xs transition-colors shrink-0"
-            >
-              Autofill
-            </button>
+          {/* Security Notice */}
+          <div className="mb-6 p-3 bg-emerald-950/70 rounded-sm border border-gold-400/30 flex items-center gap-2.5 text-xs text-ivory-200">
+            <Lock className="w-4 h-4 text-gold-400 shrink-0" />
+            <span className="leading-relaxed">
+              Private access. Only authorized Rishi Lal Atelier master credentials may authenticate.
+            </span>
           </div>
 
           {authError && (
@@ -90,7 +77,7 @@ export default function AdminLoginPage() {
                 <input
                   type="email"
                   {...register('email')}
-                  placeholder="admin@rishilaljewellers.demo"
+                  placeholder="admin@rishilaljewellers.com"
                   className="w-full pl-9 pr-3 py-2 text-xs bg-emerald-950 border border-gold-400/40 rounded-sm focus:outline-none focus:border-gold-400 text-ivory-50 placeholder-ivory-400/50"
                 />
                 <Mail className="w-4 h-4 text-gold-400 absolute left-3 top-2.5" />

@@ -34,6 +34,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import SearchDropdown from './SearchDropdown';
 import ConsultationModal from '@/components/consultation/ConsultationModal';
 import { BRAND_CONFIG } from '@/config/brandConfig';
 import { useAuth } from '@/context/AuthContext';
@@ -310,25 +311,9 @@ export default function Header() {
             <BrandLogo showTagline={!isScrolled} size={isScrolled ? 'sm' : 'md'} />
           </div>
 
-          {/* CENTER: Search Bar (desktop) */}
-          <div className="hidden lg:flex flex-1 max-w-md mx-auto">
-            <form onSubmit={handleSearchSubmit} className="w-full relative">
-              <input
-                type="text"
-                placeholder="Search for jewelry, diamonds, gold..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-12 py-2.5 text-sm bg-[#F8F5EF] border border-[#E6DFD3] rounded-full focus:outline-none focus:border-[#C2AA6A] focus:bg-white focus:ring-1 focus:ring-[#C2AA6A]/40 text-[#4A0B13] placeholder-charcoal-500 font-sans transition-all"
-              />
-              <Search className="w-4 h-4 text-[#C2AA6A] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <button
-                type="button"
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-charcoal-400 hover:text-[#C2AA6A] transition-colors"
-                aria-label="Visual Search"
-              >
-                <Camera className="w-4 h-4" />
-              </button>
-            </form>
+          {/* CENTER: Advanced Smart Search Bar (desktop) */}
+          <div className="hidden lg:flex flex-1 max-w-lg mx-auto px-4">
+            <SearchDropdown isMobile={false} />
           </div>
 
           {/* RIGHT: Action Icons */}
@@ -517,25 +502,24 @@ export default function Header() {
 
         {/* Mobile Search Input Overlay */}
         {searchOpen && (
-          <div className="lg:hidden px-4 pt-3 pb-2 border-t border-[#E6DFD3] bg-white animate-fade-in">
-            <form onSubmit={handleSearchSubmit} className="relative">
-              <input
-                type="text"
-                placeholder="Search for jewelry, diamonds, gold..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                autoFocus
-                className="w-full pl-10 pr-10 py-2.5 text-sm bg-[#F8F5EF] border border-[#E6DFD3] rounded-full focus:outline-none focus:border-[#C2AA6A] text-[#4A0B13] placeholder-charcoal-500"
-              />
-              <Search className="w-4 h-4 text-[#C2AA6A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="lg:hidden px-3 sm:px-4 pt-3 pb-3 border-t border-[#E6DFD3] bg-white/95 backdrop-blur-md shadow-md animate-in fade-in slide-in-from-top-1 duration-200">
+            <div className="flex items-center gap-2">
+              <div className="flex-1">
+                <SearchDropdown
+                  isMobile={true}
+                  autoFocus={true}
+                  onClose={() => setSearchOpen(false)}
+                />
+              </div>
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-500 hover:text-charcoal-800"
+                className="p-2 text-[#4A0B13] hover:text-[#8B1E2D] hover:bg-[#F8F5EF] rounded-full transition-colors shrink-0"
+                aria-label="Close search"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
-            </form>
+            </div>
           </div>
         )}
       </div>

@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
-const { JWT_SECRET, JWT_EXPIRES_IN, DEMO_ACCOUNTS, RESEND_API_KEY } = require('../config/constants');
+const { JWT_SECRET, JWT_EXPIRES_IN, ADMIN_ACCOUNT, DEMO_ACCOUNTS, RESEND_API_KEY } = require('../config/constants');
 const emailService = require('../services/emailService');
 
 // Generate JWT Token
@@ -298,13 +298,14 @@ exports.login = async (req, res, next) => {
     }
 
     // Check email verification status
-    // Explicit, secure exception: configured demo accounts bypass email verification for evaluation
-    const isDemoAccount = (
-      user.email === DEMO_ACCOUNTS.ADMIN.email.toLowerCase() ||
-      user.email === DEMO_ACCOUNTS.CUSTOMER.email.toLowerCase()
+    // Administrators and designated evaluation customer accounts are verified
+    const isExemptAccount = (
+      user.role === 'admin' ||
+      (ADMIN_ACCOUNT?.email && user.email === ADMIN_ACCOUNT.email.toLowerCase()) ||
+      (DEMO_ACCOUNTS?.CUSTOMER?.email && user.email === DEMO_ACCOUNTS.CUSTOMER.email.toLowerCase())
     );
 
-    if (!user.isEmailVerified && !isDemoAccount) {
+    if (!user.isEmailVerified && !isExemptAccount) {
       if (!RESEND_API_KEY && process.env.NODE_ENV === 'development') {
         user.isEmailVerified = true;
         await user.save();

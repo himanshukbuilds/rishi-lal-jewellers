@@ -27,18 +27,52 @@ test('Direct Checkout Suite', async (t) => {
   const originalProductUpdateOne = Product.updateOne;
   const originalOrderCreate = Order.create;
   const originalOrderFindOne = Order.findOne;
+  const originalEnvOnline = process.env.ENABLE_ONLINE_PAYMENTS;
 
   t.after(() => {
     Product.findOne = originalProductFindOne;
     Product.updateOne = originalProductUpdateOne;
     Order.create = originalOrderCreate;
     Order.findOne = originalOrderFindOne;
+    process.env.ENABLE_ONLINE_PAYMENTS = originalEnvOnline;
   });
 
   Product.findOne = async () => sampleProduct;
   Product.updateOne = async () => ({ modifiedCount: 1 });
 
-  await t.test('createRazorpayOrder calculates verified price, 3% GST, and returns razorpay order ID', async () => {
+  await t.test('1. createRazorpayOrder rejects when online payments are paused', async () => {
+    process.env.ENABLE_ONLINE_PAYMENTS = 'false';
+    let statusCode = null;
+    let jsonResult = null;
+
+    const mockReq = {
+      body: {
+        items: [{ productId: sampleProduct._id, quantity: 1 }],
+      },
+    };
+
+    const mockRes = {
+      status(code) {
+        statusCode = code;
+        return this;
+      },
+      json(data) {
+        jsonResult = data;
+        return this;
+      },
+    };
+
+    await createRazorpayOrder(mockReq, mockRes, (err) => {
+      throw err;
+    });
+
+    assert.strictEqual(statusCode, 400);
+    assert.strictEqual(jsonResult.success, false);
+    assert.strictEqual(jsonResult.code, 'ONLINE_PAYMENTS_PAUSED');
+  });
+
+  await t.test('2. createRazorpayOrder calculates verified price when online payments are enabled', async () => {
+    process.env.ENABLE_ONLINE_PAYMENTS = 'true';
     let statusCode = null;
     let jsonResult = null;
 
@@ -78,7 +112,51 @@ test('Direct Checkout Suite', async (t) => {
     assert.ok(jsonResult.razorpayOrderId);
   });
 
-  await t.test('createOrder records direct order with verified prices and payment details', async () => {
+  await t.test('3. createOrder rejects unauthorized online payment methods when online payments are disabled', async () => {
+    process.env.ENABLE_ONLINE_PAYMENTS = 'false';
+    let statusCode = null;
+    let jsonResult = null;
+
+    const mockReq = {
+      user: null,
+      body: {
+        customerDetails: {
+          name: 'Ananya Singhania',
+          email: 'ananya@example.com',
+          phone: '9820123456',
+        },
+        shippingAddress: {
+          street: '14 Altamount Road',
+          city: 'Mumbai',
+          postalCode: '400026',
+        },
+        items: [{ productId: sampleProduct._id, quantity: 1 }],
+        paymentMethod: 'card',
+      },
+    };
+
+    const mockRes = {
+      status(code) {
+        statusCode = code;
+        return this;
+      },
+      json(data) {
+        jsonResult = data;
+        return this;
+      },
+    };
+
+    await createOrder(mockReq, mockRes, (err) => {
+      throw err;
+    });
+
+    assert.strictEqual(statusCode, 400);
+    assert.strictEqual(jsonResult.success, false);
+    assert.strictEqual(jsonResult.code, 'PAYMENT_METHOD_UNAVAILABLE');
+  });
+
+  await t.test('4. createOrder records Cash on Delivery (COD) order with pending payment status', async () => {
+    process.env.ENABLE_ONLINE_PAYMENTS = 'false';
     let statusCode = null;
     let jsonResult = null;
     let createdPayload = null;
@@ -88,7 +166,7 @@ test('Direct Checkout Suite', async (t) => {
       createdPayload = doc;
       return {
         ...doc,
-        _id: 'order_mock_123',
+        _id: 'order_mock_cod_123',
       };
     };
 
@@ -115,10 +193,7 @@ test('Direct Checkout Suite', async (t) => {
             selectedSize: '2.6',
           },
         ],
-        paymentMethod: 'card',
-        razorpayOrderId: 'order_test_998877',
-        razorpayPaymentId: 'pay_test_112233',
-        razorpaySignature: 'sig_test_445566',
+        paymentMethod: 'cod',
       },
     };
 
@@ -143,12 +218,13 @@ test('Direct Checkout Suite', async (t) => {
     assert.strictEqual(jsonResult.order.subtotal, 45000);
     assert.strictEqual(jsonResult.order.tax, 1350); // 3% of 45000
     assert.strictEqual(jsonResult.order.totalAmount, 46350);
-    assert.strictEqual(jsonResult.order.paymentStatus, 'completed');
-    assert.strictEqual(jsonResult.order.razorpayPaymentId, 'pay_test_112233');
-    assert.strictEqual(createdPayload.razorpayOrderId, 'order_test_998877');
+    assert.strictEqual(jsonResult.order.paymentMethod, 'COD');
+    assert.strictEqual(jsonResult.order.paymentStatus, 'pending');
+    assert.strictEqual(jsonResult.order.orderStatus, 'confirmed');
+    assert.strictEqual(createdPayload.paymentMethod, 'COD');
   });
 
-  await t.test('duplicate payment callback returns existing order safely', async () => {
+  await t.test('5. duplicate payment callback returns existing order safely', async () => {
     let statusCode = null;
     let jsonResult = null;
 

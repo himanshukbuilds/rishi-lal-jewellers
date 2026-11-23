@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const Order = require('../models/Order');
 const Product = require('../models/Product');
 const Coupon = require('../models/Coupon');
+const { ENABLE_ONLINE_PAYMENTS } = require('../config/constants');
 
 // Robust product resolver: handles MongoDB ObjectId, SKU, slug, or fallback ID (e.g. prod-004)
 const resolveProduct = async (identifier, item = {}) => {
@@ -62,6 +63,15 @@ const generateOrderNumber = () => {
 // @access  Public / Protected
 exports.createRazorpayOrder = async (req, res, next) => {
   try {
+    const onlinePaymentsActive = process.env.ENABLE_ONLINE_PAYMENTS === 'true' || ENABLE_ONLINE_PAYMENTS;
+    if (!onlinePaymentsActive) {
+      return res.status(400).json({
+        success: false,
+        code: 'ONLINE_PAYMENTS_PAUSED',
+        message: 'Online payments via Card and UPI are temporarily paused. Please place your order using Cash on Delivery (COD).'
+      });
+    }
+
     const { items, couponCode } = req.body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
@@ -203,7 +213,7 @@ exports.createOrder = async (req, res, next) => {
       });
     }
 
-    // Duplicate order prevention if payment ID was already used
+    // Duplicate order prevention if payment ID was already recorded
     if (razorpayPaymentId) {
       const existing = await Order.findOne({ razorpayPaymentId });
       if (existing) {
@@ -213,6 +223,19 @@ exports.createOrder = async (req, res, next) => {
           order: existing
         });
       }
+    }
+
+    // Enforce payment method policy:
+    // When online payments are paused, reject non-COD payment methods
+    const normalizedMethod = (paymentMethod || 'cod').toLowerCase();
+    const onlinePaymentsActive = process.env.ENABLE_ONLINE_PAYMENTS === 'true' || ENABLE_ONLINE_PAYMENTS;
+
+    if (!onlinePaymentsActive && normalizedMethod !== 'cod') {
+      return res.status(400).json({
+        success: false,
+        code: 'PAYMENT_METHOD_UNAVAILABLE',
+        message: 'Online payment methods (Card, UPI, Netbanking) are temporarily suspended. Only Cash on Delivery (COD) is accepted at this time.'
+      });
     }
 
     // Verify Razorpay signature if live key secret is configured
@@ -334,8 +357,8 @@ exports.createOrder = async (req, res, next) => {
       couponApplied: appliedCouponCode,
       shippingCharges,
       totalAmount: calculatedTotal,
-      paymentMethod,
-      paymentStatus: paymentMethod === 'cod' ? 'pending' : 'completed',
+      paymentMethod: normalizedMethod === 'cod' ? 'COD' : paymentMethod,
+      paymentStatus: normalizedMethod === 'cod' ? 'pending' : 'completed',
       orderStatus: 'confirmed',
       estimatedDelivery: '3 to 5 Business Days (Insured Armored Express)',
       trackingNumber,

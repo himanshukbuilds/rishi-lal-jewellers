@@ -71,17 +71,17 @@ const orderSchema = new mongoose.Schema(
     },
     paymentMethod: {
       type: String,
-      enum: ['upi', 'card', 'netbanking', 'cod'],
-      default: 'card'
+      enum: ['upi', 'card', 'netbanking', 'cod', 'COD'],
+      default: 'COD'
     },
     paymentStatus: {
       type: String,
-      enum: ['pending', 'completed', 'failed'],
-      default: 'completed'
+      enum: ['pending', 'completed', 'failed', 'Pending', 'Completed', 'Failed'],
+      default: 'pending'
     },
     orderStatus: {
       type: String,
-      enum: ['placed', 'confirmed', 'crafting', 'shipped', 'delivered', 'cancelled'],
+      enum: ['placed', 'confirmed', 'crafting', 'shipped', 'delivered', 'cancelled', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'],
       default: 'confirmed'
     },
     estimatedDelivery: {

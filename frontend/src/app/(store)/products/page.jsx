@@ -98,6 +98,21 @@ function ProductsCatalogContent() {
     router.push('/products');
   };
 
+  const handleClearSearch = () => {
+    setSearch('');
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('search');
+    const qs = params.toString() ? `?${params.toString()}` : '';
+    router.push(`/products${qs}`);
+  };
+
+  const handleApplyQuickSearch = (term) => {
+    setSearch(term);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('search', term);
+    router.push(`/products?${params.toString()}`);
+  };
+
   const categoriesList = [
     { id: 'all', label: 'All Categories' },
     { id: 'Bridal', label: 'Bridal Sets' },
@@ -147,15 +162,46 @@ function ProductsCatalogContent() {
       <div className="bg-[#F1ECE3] text-[#292923] py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E6DFD3]">
         <div className="max-w-7xl mx-auto text-center">
           <p className="font-sans text-xs uppercase tracking-[0.18em] text-[#8B1E2D] font-semibold mb-2">
-            Rishi Lal Jewellers
+            {search.trim() ? 'Search Results' : 'Rishi Lal Jewellers'}
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#292923]">
-            Explore the Collection
+            {search.trim() ? (
+              <span>Results for &ldquo;{search.trim()}&rdquo;</span>
+            ) : (
+              'Explore the Collection'
+            )}
           </h1>
           <div className="w-12 h-px bg-[#C2AA6A] mx-auto mt-3" />
           <p className="font-sans text-xs sm:text-sm text-[#716D64] mt-3 max-w-xl mx-auto">
-            Find jewellery for celebrations, gifting and everyday wear.
+            {search.trim()
+              ? `Found ${totalProducts} exquisite creation${totalProducts === 1 ? '' : 's'} matching your search.`
+              : 'Find jewellery for celebrations, gifting and everyday wear.'}
           </p>
+
+          {/* Active Search Filter Badge */}
+          {search.trim() && (
+            <div className="mt-4 flex items-center justify-center gap-2">
+              <span className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#C2AA6A]/60 rounded-full text-xs font-sans text-[#4A0B13] shadow-xs">
+                <Search className="w-3 h-3 text-[#C2AA6A]" />
+                <span>Keyword: <strong>&ldquo;{search.trim()}&rdquo;</strong></span>
+                <button
+                  type="button"
+                  onClick={handleClearSearch}
+                  className="p-0.5 hover:bg-[#F8F5EF] rounded-full text-[#8C827A] hover:text-[#4A0B13] transition-colors"
+                  aria-label="Clear search filter"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </span>
+              <button
+                type="button"
+                onClick={handleClearSearch}
+                className="text-xs font-sans text-[#8B1E2D] hover:underline underline-offset-4"
+              >
+                Clear
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -172,30 +218,42 @@ function ProductsCatalogContent() {
             </button>
             <p className="font-sans text-xs text-charcoal-600">
               Showing <span className="font-bold text-emerald-950">{products.length}</span> of {totalProducts} creations
+              {search.trim() ? ` matching "${search.trim()}"` : ''}
             </p>
           </div>
 
           {/* Search & Sort Controls */}
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Live Search */}
-            <div className="relative flex-1 sm:w-64 sm:flex-initial">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const params = new URLSearchParams(searchParams.toString());
+                if (search.trim()) params.set('search', search.trim());
+                else params.delete('search');
+                router.push(`/products?${params.toString()}`);
+              }}
+              className="relative flex-1 sm:w-64 sm:flex-initial"
+            >
               <input
                 type="text"
-                placeholder="Search jewelry..."
+                placeholder="Search jewellery..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gold-300 rounded-sm focus:outline-none focus:border-gold-600 text-emerald-950"
+                className="w-full pl-8 pr-8 py-1.5 text-xs bg-white border border-gold-300 rounded-full focus:outline-none focus:border-[#C2AA6A] focus:ring-1 focus:ring-[#C2AA6A]/30 text-emerald-950"
               />
-              <Search className="w-3.5 h-3.5 text-gold-700 absolute left-2.5 top-2.5" />
+              <Search className="w-3.5 h-3.5 text-gold-700 absolute left-2.5 top-2" />
               {search && (
                 <button
-                  onClick={() => setSearch('')}
-                  className="absolute right-2 top-2 text-charcoal-400 hover:text-charcoal-700"
+                  type="button"
+                  onClick={handleClearSearch}
+                  className="absolute right-2.5 top-2 text-charcoal-400 hover:text-charcoal-700"
+                  aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
-            </div>
+            </form>
 
             {/* Sort Dropdown */}
             <div className="relative shrink-0">
@@ -375,22 +433,68 @@ function ProductsCatalogContent() {
 
             {/* Empty Results State */}
             {!isLoading && !isError && products.length === 0 && (
-              <div className="bg-white rounded-sm border border-gold-300/40 p-12 text-center max-w-md mx-auto my-8">
-                <div className="w-16 h-16 rounded-full bg-ivory-100 flex items-center justify-center text-gold-700 mx-auto mb-4 border border-gold-300/40">
-                  <PackageX className="w-8 h-8" />
+              <div className="bg-white rounded-xl border border-gold-300/40 p-8 sm:p-12 text-center max-w-lg mx-auto my-8 shadow-sm">
+                <div className="w-16 h-16 rounded-full bg-ivory-100 flex items-center justify-center text-[#C2AA6A] mx-auto mb-4 border border-gold-300/40">
+                  <PackageX className="w-8 h-8 text-[#8B1E2D]" />
                 </div>
-                <h3 className="font-serif text-xl font-medium text-emerald-950 mb-1">
-                  No creations match your filter
+                <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#4A0B13] mb-2">
+                  {search.trim() ? (
+                    <span>No creations found for &ldquo;{search.trim()}&rdquo;</span>
+                  ) : (
+                    'No creations match your filter'
+                  )}
                 </h3>
-                <p className="text-xs text-charcoal-600 mb-6">
-                  Try adjusting your price range, metal purity, or search query.
+                <p className="text-xs sm:text-sm text-[#716D64] mb-6 max-w-sm mx-auto">
+                  {search.trim()
+                    ? 'We could not find any designs matching your exact search. Try checking for typos or explore our most sought-after categories.'
+                    : 'Try adjusting your price range, metal purity, or category filters.'}
                 </p>
-                <button
-                  onClick={handleResetFilters}
-                  className="px-6 py-2.5 bg-emerald-950 text-gold-300 text-xs uppercase tracking-widest font-semibold rounded-sm hover:bg-emerald-900 transition-colors"
-                >
-                  Reset All Filters
-                </button>
+
+                {/* Popular Search Suggestions for easy recovery */}
+                {search.trim() && (
+                  <div className="mb-6 pt-4 border-t border-[#E6DFD3]">
+                    <p className="text-[11px] font-sans font-semibold uppercase tracking-wider text-[#8B1E2D] mb-3">
+                      Try searching for:
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-2">
+                      {[
+                        'Gold Necklace',
+                        'Diamond Rings',
+                        'Bridal Jewellery',
+                        'Antique Bangles',
+                        'Solitaire Rings',
+                      ].map((term) => (
+                        <button
+                          key={term}
+                          type="button"
+                          onClick={() => handleApplyQuickSearch(term)}
+                          className="px-3 py-1.5 rounded-full text-xs font-sans bg-[#F8F5EF] hover:bg-[#4A0B13] text-[#4A0B13] hover:text-[#F8F5EF] border border-[#E6DFD3] hover:border-[#4A0B13] transition-colors"
+                        >
+                          {term}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  {search.trim() && (
+                    <button
+                      type="button"
+                      onClick={handleClearSearch}
+                      className="w-full sm:w-auto px-6 py-2.5 bg-[#8B1E2D] text-white text-xs uppercase tracking-widest font-semibold rounded-sm hover:bg-[#4A0B13] transition-colors shadow-sm"
+                    >
+                      Clear Search
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="w-full sm:w-auto px-6 py-2.5 border border-[#4A0B13] text-[#4A0B13] text-xs uppercase tracking-widest font-semibold rounded-sm hover:bg-[#F8F5EF] transition-colors"
+                  >
+                    Reset All Filters
+                  </button>
+                </div>
               </div>
             )}
 

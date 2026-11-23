@@ -5,7 +5,7 @@ const Category = require('../models/Category');
 const Order = require('../models/Order');
 const Coupon = require('../models/Coupon');
 const { connectDB } = require('../config/db');
-const { DEMO_ACCOUNTS } = require('../config/constants');
+const { ADMIN_ACCOUNT, DEMO_ACCOUNTS } = require('../config/constants');
 
 // Verified high-definition luxury jewelry imagery
 const JEWELRY_IMAGES = {
@@ -645,24 +645,24 @@ async function seedDatabase(options = {}) {
     const seededProducts = await Product.insertMany(productsData);
     console.log(`[Seed] Seeded ${seededProducts.length} luxury jewelry products.`);
 
-    // 3. Seed Demo Users (Admin and Customer)
+    // 3. Seed Master Administrator and Evaluation Customer
     // Note: User.pre('save') handles hashing when created individually or through new User()
     const adminUser = new User({
-      name: DEMO_ACCOUNTS.ADMIN.name,
-      email: DEMO_ACCOUNTS.ADMIN.email,
-      password: DEMO_ACCOUNTS.ADMIN.password,
-      role: DEMO_ACCOUNTS.ADMIN.role,
+      name: ADMIN_ACCOUNT.name,
+      email: ADMIN_ACCOUNT.email,
+      password: ADMIN_ACCOUNT.password,
+      role: ADMIN_ACCOUNT.role,
       isEmailVerified: true,
       phone: '+91 98200 88990',
       addresses: [
         {
-          fullName: 'Rishi Lal Head Curator',
+          fullName: ADMIN_ACCOUNT.name,
           phone: '+91 98200 88990',
-          street: '14 Colaba Causeway',
-          apartment: 'Suite 401',
-          city: 'Mumbai',
-          state: 'Maharashtra',
-          postalCode: '400001',
+          street: 'Rajlabandh, Main Road',
+          apartment: 'Rishi Lal Boutique',
+          city: 'Baharagora',
+          state: 'Jharkhand',
+          postalCode: '832101',
           country: 'India',
           isDefault: true
         }
@@ -695,32 +695,9 @@ async function seedDatabase(options = {}) {
     customerUser.wishlist = [seededProducts[0]._id, seededProducts[1]._id];
     await customerUser.save();
 
-    // Legacy demo accounts for seamless backward compatibility during testing
-    try {
-      const legacyAdmin = new User({
-        name: 'Rishi Lal Head Curator',
-        email: 'admin@aureliajewels.demo',
-        password: 'Admin@123',
-        role: 'admin',
-        phone: '+91 98200 88990'
-      });
-      await legacyAdmin.save();
-
-      const legacyCustomer = new User({
-        name: 'Priya Sharma',
-        email: 'customer@aureliajewels.demo',
-        password: 'Customer@123',
-        role: 'customer',
-        phone: '+91 98112 34567'
-      });
-      await legacyCustomer.save();
-    } catch (e) {
-      // Ignored if duplicate
-    }
-
-    console.log('[Seed] Seeded verified demo accounts:');
-    console.log(`       Admin:    ${DEMO_ACCOUNTS.ADMIN.email} / ${DEMO_ACCOUNTS.ADMIN.password}`);
-    console.log(`       Customer: ${DEMO_ACCOUNTS.CUSTOMER.email} / ${DEMO_ACCOUNTS.CUSTOMER.password}`);
+    console.log('[Seed] Seeded verified master account:');
+    console.log(`       Admin:    ${ADMIN_ACCOUNT.email} (configured via ADMIN_PASSWORD)`);
+    console.log(`       Customer: ${DEMO_ACCOUNTS.CUSTOMER.email}`);
 
     // 4. Seed Coupons
     const seededCoupons = await Coupon.insertMany(couponsData);

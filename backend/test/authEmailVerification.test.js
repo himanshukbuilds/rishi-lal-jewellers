@@ -6,7 +6,7 @@ const bcrypt = require('bcryptjs');
 const User = require('../src/models/User');
 const authController = require('../src/controllers/authController');
 const emailService = require('../src/services/emailService');
-const { DEMO_ACCOUNTS } = require('../src/config/constants');
+const { ADMIN_ACCOUNT, DEMO_ACCOUNTS } = require('../src/config/constants');
 
 // In-memory user store for mock database simulation
 let inMemoryUsers = [];
@@ -459,10 +459,11 @@ test('Email Verification Test Suite', async (t) => {
 
   // 12. Admin authorization is preserved
   await t.test('12. Admin authorization is preserved', async () => {
+    const testAdminPassword = ADMIN_ACCOUNT.password || 'TestAdminAuth#2026';
     const admin = new MockUserDoc({
-      name: DEMO_ACCOUNTS.ADMIN.name,
-      email: DEMO_ACCOUNTS.ADMIN.email,
-      password: DEMO_ACCOUNTS.ADMIN.password,
+      name: ADMIN_ACCOUNT.name,
+      email: ADMIN_ACCOUNT.email,
+      password: testAdminPassword,
       role: 'admin',
       isEmailVerified: true,
     });
@@ -470,8 +471,8 @@ test('Email Verification Test Suite', async (t) => {
 
     const { req: adminLoginReq, res: adminLoginRes, getStatus, getData } = createMockReqRes({
       body: {
-        email: DEMO_ACCOUNTS.ADMIN.email,
-        password: DEMO_ACCOUNTS.ADMIN.password,
+        email: ADMIN_ACCOUNT.email,
+        password: testAdminPassword,
       },
     });
     await authController.login(adminLoginReq, adminLoginRes, () => {});

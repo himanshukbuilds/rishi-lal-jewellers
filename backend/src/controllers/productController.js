@@ -1,5 +1,32 @@
 const Product = require('../models/Product');
 
+/**
+ * Helper to split multi-word search queries into tokenized case-insensitive regex clauses
+ * across name, category, categorySlug, subcategory, metal, metalType, purity, description, tags, sku.
+ */
+const buildSearchClauses = (searchStr) => {
+  if (!searchStr || typeof searchStr !== 'string') return [];
+  const tokens = searchStr.trim().split(/\s+/).filter(Boolean);
+  return tokens.map((token) => {
+    const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(escaped, 'i');
+    return {
+      $or: [
+        { name: regex },
+        { category: regex },
+        { categorySlug: regex },
+        { subcategory: regex },
+        { metal: regex },
+        { metalType: regex },
+        { purity: regex },
+        { description: regex },
+        { tags: regex },
+        { sku: regex }
+      ]
+    };
+  });
+};
+
 exports.getAdminProducts = async (req, res, next) => {
   try {
     const { search, category, limit = 100 } = req.query;
@@ -195,29 +222,18 @@ exports.getProducts = async (req, res, next) => {
       ];
 
       if (search && search.trim() !== '') {
-        const searchRegex = new RegExp(search.trim(), 'i');
-        andConditions.push({
-          $or: [
-            { name: searchRegex },
-            { description: searchRegex },
-            { category: searchRegex },
-            { sku: searchRegex },
-            { tags: searchRegex }
-          ]
-        });
+        const clauses = buildSearchClauses(search);
+        if (clauses.length > 0) {
+          andConditions.push(...clauses);
+        }
       }
 
       query.$and = andConditions;
     } else if (search && search.trim() !== '') {
-      const searchRegex = new RegExp(search.trim(), 'i');
-      const searchClause = { $or: [
-        { name: searchRegex },
-        { description: searchRegex },
-        { category: searchRegex },
-        { sku: searchRegex },
-        { tags: searchRegex }
-      ] };
-      query.$and = [...(query.$and || []), searchClause];
+      const clauses = buildSearchClauses(search);
+      if (clauses.length > 0) {
+        query.$and = [...(query.$and || []), ...clauses];
+      }
     }
 
     // Sorting
@@ -250,6 +266,162 @@ exports.getProducts = async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+};
+
+// Curated list of popular luxury searches
+const POPULAR_SEARCHES = [
+  'Gold Necklace',
+  'Diamond Rings',
+  'Bridal Jewellery',
+  'Antique Bangles',
+  'Solitaire Rings',
+  '22K Gold Chains',
+  'Jhumkas & Earrings',
+  "Men's Kada & Rings"
+];
+
+// Curated intent dictionary for smart search phrases
+const SMART_PHRASE_EXPANSIONS = {
+  gold: ['Gold Necklace', 'Gold Earrings', 'Gold Bangles', 'Gold Rings', 'Gold Bridal Jewellery', 'Gold Chains'],
+  diamond: ['Diamond Necklace', 'Diamond Rings', 'Diamond Earrings', 'Diamond Pendant', 'Solitaire Rings'],
+  ring: ['Diamond Solitaire Rings', 'Gold Engagement Rings', 'Antique Gold Rings', "Men's Signet Rings"],
+  necklace: ['Bridal Choker Necklaces', '22K Gold Necklaces', 'Diamond Necklaces', 'Temple Jewellery Necklaces'],
+  earring: ['Gold Jhumkas', 'Diamond Stud Earrings', 'Chandbali Earrings', 'Drop Earrings'],
+  bangle: ['Gold Kadas', 'Antique Bangles', 'Diamond Bangles', 'Bridal Chooda Sets'],
+  bridal: ['Royal Bridal Sets', 'Bridal Gold Necklaces', 'Bridal Chokers', 'Wedding Jewellery'],
+  men: ["Men's Kada", "Men's Gold Chains", "Men's Signet Rings", "Men's Bracelets"],
+  chain: ['22K Gold Chains', 'Men Rope Chains', 'Box Link Chains', 'Figaro Chains']
+};
+
+/**
+ * @desc    Get real-time search suggestions, matching categories, and preview products
+ * @route   GET /api/products/suggestions?q=...
+ * @access  Public
+ */
+exports.getProductSuggestions = async (req, res, next) => {
+  try {
+    const rawQ = (req.query.q || req.query.search || req.query.query || '').trim();
+
+    if (!rawQ) {
+      // Return popular searches, prominent categories, and trending products
+      const trendingProducts = await Product.find({ isPublished: { $ne: false } })
+        .sort({ isBestseller: -1, rating: -1, createdAt: -1 })
+        .limit(4)
+        .select('name slug price images image category metal metalType purity rating isBestseller')
+        .lean();
+
+      return res.status(200).json({
+        success: true,
+        query: '',
+        totalMatches: 0,
+        popularSearches: POPULAR_SEARCHES,
+        categories: [
+          { name: 'Gold Jewellery', slug: 'gold', count: null },
+          { name: 'Diamond Solitaires', slug: 'diamond', count: null },
+          { name: 'Bridal Heritage', slug: 'bridal', count: null },
+          { name: 'Necklaces & Chokers', slug: 'necklaces', count: null },
+          { name: 'Bangles & Kadas', slug: 'bangles', count: null },
+          { name: 'Rings & Bands', slug: 'rings', count: null }
+        ],
+        suggestions: [],
+        products: trendingProducts
+      });
+    }
+
+    const clauses = buildSearchClauses(rawQ);
+    const query = { isPublished: { $ne: false } };
+    if (clauses.length > 0) {
+      query.$and = clauses;
+    }
+
+    // Parallel execution for optimal latency
+    const [totalMatches, matchingProducts, categoryAgg] = await Promise.all([
+      Product.countDocuments(query),
+      Product.find(query)
+        .select('name slug price images image category categorySlug metal metalType purity rating isBestseller isNewArrival')
+        .sort({ isBestseller: -1, rating: -1, createdAt: -1 })
+        .limit(6)
+        .lean(),
+      Product.aggregate([
+        { $match: query },
+        {
+          $group: {
+            _id: {
+              category: '$category',
+              categorySlug: '$categorySlug'
+            },
+            count: { $sum: 1 }
+          }
+        },
+        { $sort: { count: -1 } },
+        { $limit: 4 }
+      ])
+    ]);
+
+    // Format matching categories
+    const matchingCategories = categoryAgg
+      .filter((item) => item._id && item._id.category)
+      .map((item) => {
+        const catName = item._id.category;
+        const slug = item._id.categorySlug || catName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        return {
+          name: catName,
+          slug,
+          count: item.count
+        };
+      });
+
+    // Generate dynamic suggestions
+    const qLower = rawQ.toLowerCase();
+    const dynamicSuggestions = new Set();
+
+    // 1. Check curated smart phrase expansions for keywords in rawQ
+    Object.keys(SMART_PHRASE_EXPANSIONS).forEach((key) => {
+      if (qLower.includes(key) || key.startsWith(qLower)) {
+        SMART_PHRASE_EXPANSIONS[key].forEach((phrase) => {
+          if (phrase.toLowerCase().includes(qLower) || qLower.split(/\s+/).some((token) => phrase.toLowerCase().includes(token))) {
+            dynamicSuggestions.add(phrase);
+          }
+        });
+      }
+    });
+
+    // 2. Add top matching product names as suggested search queries
+    matchingProducts.forEach((p) => {
+      if (p.name && dynamicSuggestions.size < 8) {
+        dynamicSuggestions.add(p.name);
+      }
+    });
+
+    // 3. Fallback: if empty, add raw query
+    if (dynamicSuggestions.size === 0) {
+      dynamicSuggestions.add(rawQ);
+    }
+
+    res.status(200).json({
+      success: true,
+      query: rawQ,
+      totalMatches,
+      popularSearches: POPULAR_SEARCHES,
+      categories: matchingCategories,
+      suggestions: Array.from(dynamicSuggestions).slice(0, 6),
+      products: matchingProducts
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * @desc    Search products endpoint (alias/forwarder to getProducts)
+ * @route   GET /api/products/search?q=...
+ * @access  Public
+ */
+exports.searchProducts = async (req, res, next) => {
+  if (req.query.q && !req.query.search) {
+    req.query.search = req.query.q;
+  }
+  return exports.getProducts(req, res, next);
 };
 
 // @desc    Get featured products and bestsellers for homepage

@@ -207,8 +207,8 @@ async function runIntegrationTests() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: 'admin@rishilaljewellers.demo',
-          password: 'Admin@123'
+          email: process.env.ADMIN_EMAIL || 'admin@rishilaljewellers.com',
+          password: process.env.ADMIN_PASSWORD
         })
       });
       const adminLoginData = await adminLoginRes.json();

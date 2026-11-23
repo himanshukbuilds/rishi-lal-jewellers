@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 const {
   getProducts,
+  getProductSuggestions,
+  searchProducts,
   getAdminProducts,
   getProductHighlights,
   getProduct,
@@ -13,6 +15,8 @@ const {
 const { protect, requireAdmin } = require('../middleware/auth');
 
 router.get('/', getProducts);
+router.get('/suggestions', getProductSuggestions);
+router.get('/search', searchProducts);
 router.get('/highlights', getProductHighlights);
 router.get('/admin', protect, requireAdmin, getAdminProducts);
 router.get('/:identifier', getProduct);

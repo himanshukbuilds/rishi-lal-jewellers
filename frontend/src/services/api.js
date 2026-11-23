@@ -133,6 +133,48 @@ class ApiClient {
     }
   }
 
+  async getSearchSuggestions(query = '', options = {}) {
+    const trimmed = (query || '').trim();
+    const endpoint = trimmed
+      ? `/products/suggestions?q=${encodeURIComponent(trimmed)}`
+      : '/products/suggestions';
+    try {
+      return await this.request(endpoint, options);
+    } catch (err) {
+      if (err.name === 'AbortError') throw err;
+      console.warn('[API] Server unreachable for suggestions, serving fallback suggestions:', err.message);
+      const term = trimmed.toLowerCase();
+      const matched = term
+        ? FALLBACK_PRODUCTS.filter((p) =>
+            (p.name && p.name.toLowerCase().includes(term)) ||
+            (p.category && p.category.toLowerCase().includes(term)) ||
+            (p.metal && p.metal.toLowerCase().includes(term)) ||
+            (p.description && p.description.toLowerCase().includes(term))
+          )
+        : [];
+      return {
+        success: true,
+        query: trimmed,
+        totalMatches: matched.length,
+        popularSearches: [
+          'Gold Necklace',
+          'Diamond Rings',
+          'Bridal Jewellery',
+          'Antique Bangles',
+          'Solitaire Rings',
+          '22K Gold Chains'
+        ],
+        categories: [],
+        suggestions: trimmed ? [trimmed] : [],
+        products: matched.slice(0, 6)
+      };
+    }
+  }
+
+  async searchProducts(query = '', params = {}) {
+    return this.getProducts({ ...params, search: query });
+  }
+
   async getAdminProducts(params = {}) {
     const query = new URLSearchParams();
     Object.entries(params).forEach(([key, value]) => {

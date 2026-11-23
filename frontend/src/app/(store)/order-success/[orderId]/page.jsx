@@ -164,7 +164,7 @@ export default function OrderSuccessPage() {
                   <span>{formatPrice(order.totalAmount)}</span>
                 </div>
                 <p className="text-[10px] text-charcoal-400 uppercase pt-1">
-                  Payment Method: {order.paymentMethod?.toUpperCase()} (Status: {order.paymentStatus})
+                  Payment Method: {order.paymentMethod?.toUpperCase() === 'COD' ? 'Cash on Delivery (Pay to Courier)' : order.paymentMethod?.toUpperCase()} (Status: {order.paymentStatus})
                 </p>
               </div>
             </div>
