@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const Product = require('../src/models/Product');
 const Order = require('../src/models/Order');
-const { createRazorpayOrder, createOrder } = require('../src/controllers/orderController');
+const { createRazorpayOrder, createOrder, getOrder } = require('../src/controllers/orderController');
 
 test('Direct Checkout Suite', async (t) => {
   const sampleProduct = {
@@ -277,5 +277,37 @@ test('Direct Checkout Suite', async (t) => {
     assert.strictEqual(statusCode, 200);
     assert.strictEqual(jsonResult.message, 'Order already recorded.');
     assert.strictEqual(jsonResult.order.razorpayPaymentId, 'pay_test_112233');
+  });
+
+  await t.test('6. getOrder allows guest lookup by orderNumber and blocks unauthenticated user order lookup', async () => {
+    let statusCode = null;
+    let jsonResult = null;
+    const makeRes = () => ({
+      status(code) { statusCode = code; return this; },
+      json(data) { jsonResult = data; return this; },
+    });
+
+    Order.findOne = async () => ({
+      _id: '6735db8364c1ec6b6bf09200',
+      orderNumber: 'RLJ-20261130-88888',
+      user: null,
+      paymentMethod: 'COD',
+      paymentStatus: 'pending',
+    });
+
+    await getOrder({ params: { id: 'RLJ-20261130-88888' }, user: null }, makeRes(), (err) => { throw err; });
+    assert.strictEqual(statusCode, 200);
+    assert.strictEqual(jsonResult.order.paymentMethod, 'COD');
+
+    Order.findOne = async () => ({
+      _id: '6735db8364c1ec6b6bf09201',
+      orderNumber: 'RLJ-20261130-99999',
+      user: '6735db8364c1ec6b6bf09102',
+      paymentMethod: 'COD',
+      paymentStatus: 'pending',
+    });
+
+    await getOrder({ params: { id: 'RLJ-20261130-99999' }, user: null }, makeRes(), (err) => { throw err; });
+    assert.strictEqual(statusCode, 401);
   });
 });

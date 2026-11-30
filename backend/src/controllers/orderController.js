@@ -415,7 +415,14 @@ exports.getOrder = async (req, res, next) => {
       });
     }
 
-    if (req.user.role !== 'admin' && String(order.user) !== String(req.user._id)) {
+    if (order.user) {
+      if (!req.user) {
+        return res.status(401).json({ success: false, message: 'Please log in to view this order.' });
+      }
+      if (req.user.role !== 'admin' && String(order.user) !== String(req.user._id)) {
+        return res.status(403).json({ success: false, message: 'You are not authorized to view this order.' });
+      }
+    } else if (req.user?.role !== 'admin' && id !== order.orderNumber) {
       return res.status(403).json({ success: false, message: 'You are not authorized to view this order.' });
     }
 

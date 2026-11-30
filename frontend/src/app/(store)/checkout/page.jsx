@@ -68,18 +68,28 @@ export default function CheckoutPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState(null);
 
+  // Helper to normalize stored Indian phone numbers (e.g. "+91 98353 22525" -> "9835322525")
+  const normalizeIndianPhone = (rawPhone) => {
+    if (!rawPhone) return '';
+    const digits = String(rawPhone).replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+    if (digits.length > 10) return digits.slice(-10);
+    return digits;
+  };
+
   // React Hook Form with Zod
   const {
     register,
     handleSubmit,
     setValue,
+    setFocus,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
       fullName: user?.name || '',
       email: user?.email || '',
-      phone: user?.phone || '',
+      phone: normalizeIndianPhone(user?.phone),
       street: user?.addresses?.[0]?.street || '',
       apartment: user?.addresses?.[0]?.apartment || '',
       city: user?.addresses?.[0]?.city || '',
@@ -90,22 +100,45 @@ export default function CheckoutPage() {
     },
   });
 
+  // Ensure paymentMethod stays synced to 'cod' while online payments are paused
+  useEffect(() => {
+    setPaymentMethod('cod');
+    setValue('paymentMethod', 'cod');
+  }, [setValue]);
+
   // Autofill user details if available
   useEffect(() => {
     if (user) {
       if (user.name) setValue('fullName', user.name);
       if (user.email) setValue('email', user.email);
-      if (user.phone) setValue('phone', user.phone);
+      const cleanPhone = normalizeIndianPhone(user.phone);
+      if (cleanPhone) setValue('phone', cleanPhone);
       if (user.addresses && user.addresses.length > 0) {
         const addr = user.addresses[0];
-        setValue('street', addr.street);
+        if (addr.street) setValue('street', addr.street);
         setValue('apartment', addr.apartment || '');
-        setValue('city', addr.city);
-        setValue('state', addr.state);
-        setValue('postalCode', addr.postalCode);
+        if (addr.city) setValue('city', addr.city);
+        if (addr.state) setValue('state', addr.state);
+        if (addr.postalCode) setValue('postalCode', addr.postalCode);
       }
     }
   }, [user, setValue]);
+
+  // Surface validation errors visibly instead of failing silently
+  const onInvalid = (validationErrors) => {
+    const firstField = Object.keys(validationErrors)[0];
+    const firstMessage = validationErrors[firstField]?.message || 'Please complete all required delivery fields.';
+    setSubmissionError(firstMessage);
+    if (firstField && firstField !== 'paymentMethod') {
+      try {
+        setFocus(firstField);
+      } catch (_) {}
+      const el = document.querySelector(`[name="${firstField}"]`);
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  };
 
   // Form submission handler with Razorpay integration
   const onSubmit = async (formData) => {
@@ -336,7 +369,7 @@ export default function CheckoutPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit(onSubmit, onInvalid)}>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-12">
             {/* Left 2 Columns: Shipping & Payment Details */}
             <div className="lg:col-span-2 space-y-8">
@@ -595,8 +628,11 @@ export default function CheckoutPage() {
                         type="radio"
                         value="cod"
                         {...register('paymentMethod')}
-                        checked={true}
-                        readOnly
+                        defaultChecked
+                        onChange={() => {
+                          setPaymentMethod('cod');
+                          setValue('paymentMethod', 'cod');
+                        }}
                         className="mt-1 text-gold-600 focus:ring-gold-500 h-4 w-4"
                       />
                       <div className="p-2 rounded-full bg-emerald-950 text-gold-300 shrink-0">
@@ -689,6 +725,14 @@ export default function CheckoutPage() {
                   <span className="font-serif text-base font-semibold text-emerald-950">Final Payable Amount</span>
                   <span className="font-serif text-2xl font-bold text-emerald-950">{formatPrice(total)}</span>
                 </div>
+
+                {/* Inline Error Near Submit Button */}
+                {submissionError && (
+                  <div className="p-3 rounded-sm bg-red-50 border border-red-200 text-xs text-red-700 flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{submissionError}</span>
+                  </div>
+                )}
 
                 {/* Submit Button */}
                 <div className="pt-2">

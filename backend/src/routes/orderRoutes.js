@@ -8,13 +8,13 @@ const {
   getAllOrders,
   updateOrderStatus
 } = require('../controllers/orderController');
-const { protect, requireAdmin } = require('../middleware/auth');
+const { protect, requireAdmin, optionalAuth } = require('../middleware/auth');
 
 // Create Razorpay order for online checkout
 router.post('/razorpay-order', protect, createRazorpayOrder);
 
 // Create order (authenticated customer or guest)
-router.post('/', protect, createOrder);
+router.post('/', optionalAuth, createOrder);
 
 // Customer specific
 router.get('/my-orders', protect, getMyOrders);
@@ -23,8 +23,8 @@ router.get('/my-orders', protect, getMyOrders);
 router.get('/admin/all', protect, requireAdmin, getAllOrders);
 router.patch('/:id/status', protect, requireAdmin, updateOrderStatus);
 
-// Get single order
-router.get('/:id', protect, getOrder);
+// Get single order (authenticated owner/admin, or guest by orderNumber)
+router.get('/:id', optionalAuth, getOrder);
 
 module.exports = router;
 
