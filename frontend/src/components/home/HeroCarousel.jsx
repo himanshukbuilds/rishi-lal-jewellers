@@ -23,7 +23,7 @@ import {
  * Inspired by the high-jewelry cinematic banner carousel UI/UX of Tanishq.
  *
  * Features:
- * - 30-second automatic progression (30,000ms) with smooth transitions
+ * - 10-second automatic progression (10,000ms) with smooth transitions
  * - Desktop peek effect: Active card centered (~88% width) with adjacent cards partially visible
  * - 6 distinct editorial campaign banners with bespoke luxury styling & photography
  * - Diamond-shaped pagination indicators & slide counter
@@ -32,33 +32,10 @@ import {
  * - Zero layout shift with responsive aspect ratios
  */
 
-const AUTOPLAY_INTERVAL = 30000; // 30 seconds as specified
+const AUTOPLAY_INTERVAL = 10000; // 10 seconds per slide
 const BridalRibbons = dynamic(() => import('./BridalRibbons'), { ssr: false });
 
 const CAMPAIGN_SLIDES = [
-  {
-    id: 1,
-    layout: 'fullbleed',
-    tag: 'THE WEDDING COLLECTION',
-    badge: 'A RISHI LAL SIGNATURE',
-    headline: 'A Beautiful Beginning',
-    subtext: 'Discover exquisite bridal jewellery crafted to make your most special moments unforgettable.',
-    cta: 'Explore Wedding Collection',
-    ctaLink: '/wedding',
-    theme: 'bridal-hero',
-    bgGradient: 'from-[#2D1A10] via-[#3E2318] to-[#1A0F0A]',
-    ambientOverlay: 'bg-gradient-to-r from-[#200A10]/50 via-transparent to-[#200A10]/50',
-    cardBorder: 'border-[#C2AA6A]/30',
-    tagColor: 'text-[#C2AA6A]',
-    titleColor: 'text-[#FFFFFF]',
-    subtextColor: 'text-[#F8F5EF]/90',
-    ctaClass: 'bg-[#C2AA6A] hover:bg-[#D8C596] text-[#4A0B13] font-semibold shadow-gold-glow',
-    image: '/images/banners/wedding-homepage-hero.jpg',
-    imageAlt: 'Rishi Lal Jewellers Wedding Collection - Exquisite bridal jewellery crafted to make your most special moments unforgettable',
-    mobilePosClass: 'object-[12%_18%] scale-[2.04] origin-[18%_24%] md:scale-100 md:origin-center',
-    mobileVignetteColor: 'from-[#2D1A10]/65',
-    features: [],
-  },
   {
     id: 2,
     tag: 'SOLITAIRE & DIAMOND GALA',
@@ -82,6 +59,29 @@ const CAMPAIGN_SLIDES = [
       { icon: Gem, text: 'Natural Conflict-Free Solitaires' },
       { icon: ShieldCheck, text: 'Lifetime Buyback Guarantee' },
     ],
+  },
+  {
+    id: 1,
+    layout: 'fullbleed',
+    tag: 'THE WEDDING COLLECTION',
+    badge: 'A RISHI LAL SIGNATURE',
+    headline: 'A Beautiful Beginning',
+    subtext: 'Discover exquisite bridal jewellery crafted to make your most special moments unforgettable.',
+    cta: 'Explore Wedding Collection',
+    ctaLink: '/wedding',
+    theme: 'bridal-hero',
+    bgGradient: 'from-[#2D1A10] via-[#3E2318] to-[#1A0F0A]',
+    ambientOverlay: 'bg-gradient-to-r from-[#200A10]/50 via-transparent to-[#200A10]/50',
+    cardBorder: 'border-[#C2AA6A]/30',
+    tagColor: 'text-[#C2AA6A]',
+    titleColor: 'text-[#FFFFFF]',
+    subtextColor: 'text-[#F8F5EF]/90',
+    ctaClass: 'bg-[#C2AA6A] hover:bg-[#D8C596] text-[#4A0B13] font-semibold shadow-gold-glow',
+    image: '/images/banners/wedding-homepage-hero.jpg',
+    imageAlt: 'Rishi Lal Jewellers Wedding Collection - Exquisite bridal jewellery crafted to make your most special moments unforgettable',
+    mobilePosClass: 'object-[12%_18%] scale-[2.04] origin-[18%_24%] md:scale-100 md:origin-center',
+    mobileVignetteColor: 'from-[#2D1A10]/65',
+    features: [],
   },
   {
     id: 3,
@@ -189,13 +189,17 @@ const CAMPAIGN_SLIDES = [
 
 export default function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isManuallyPaused, setIsManuallyPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [progressKey, setProgressKey] = useState(0);
+
+  const isPaused = isManuallyPaused || isHovered;
 
   const containerRef = useRef(null);
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
+  const transitionTimerRef = useRef(null);
   const totalSlides = CAMPAIGN_SLIDES.length;
 
   // Jump to specific slide
@@ -207,13 +211,23 @@ export default function HeroCarousel() {
       setCurrentSlide(targetIndex);
       setProgressKey((prev) => prev + 1);
 
-      const timer = setTimeout(() => {
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+      }
+      transitionTimerRef.current = setTimeout(() => {
         setIsTransitioning(false);
       }, 750);
-      return () => clearTimeout(timer);
     },
     [isTransitioning, totalSlides]
   );
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+      }
+    };
+  }, []);
 
   const goNext = useCallback(() => {
     goToSlide(currentSlide + 1);
@@ -223,16 +237,17 @@ export default function HeroCarousel() {
     goToSlide(currentSlide - 1);
   }, [currentSlide, goToSlide]);
 
-  // 30-Second Autoplay Engine
+  // 10-Second Autoplay Engine (resets cleanly whenever currentSlide changes)
   useEffect(() => {
     if (isPaused) return;
 
     const timer = setInterval(() => {
-      goNext();
+      setCurrentSlide((prev) => (prev + 1) % totalSlides);
+      setProgressKey((prev) => prev + 1);
     }, AUTOPLAY_INTERVAL);
 
     return () => clearInterval(timer);
-  }, [isPaused, goNext]);
+  }, [isPaused, currentSlide, totalSlides]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -267,8 +282,8 @@ export default function HeroCarousel() {
     <section
       className="relative w-full bg-[#F8F5EF] pt-2.5 pb-3 sm:pt-4 sm:pb-6 overflow-hidden select-none"
       aria-label="Promotional Carousel"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       {/* ═══════════════════════════════════════════════════════════════════
           MAIN CAROUSEL TRACK WITH TANISHQ-INSPIRED PEEK EFFECT
@@ -601,15 +616,15 @@ export default function HeroCarousel() {
           })}
         </div>
 
-        {/* 30-Second Autoplay Status & Pause/Resume Control */}
+        {/* 10-Second Autoplay Status & Pause/Resume Control */}
         <div className="flex items-center gap-2 shrink-0">
           <button
-            onClick={() => setIsPaused(!isPaused)}
+            onClick={() => setIsManuallyPaused((prev) => !prev)}
             className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#C2AA6A]/40 text-[10px] uppercase font-sans tracking-wider text-charcoal-600 hover:text-[#4A0B13] hover:border-[#C2AA6A] transition-all shadow-xs"
-            aria-label={isPaused ? 'Resume 30-second autoplay' : 'Pause autoplay'}
-            title={isPaused ? 'Resume 30-second autoplay' : 'Pause autoplay'}
+            aria-label={isManuallyPaused ? 'Resume 10-second autoplay' : 'Pause autoplay'}
+            title={isManuallyPaused ? 'Resume 10-second autoplay' : 'Pause autoplay'}
           >
-            {isPaused ? (
+            {isManuallyPaused ? (
               <>
                 <Play className="w-2.5 h-2.5 text-[#C2AA6A] fill-[#C2AA6A]" />
                 <span className="hidden sm:inline">Play</span>
@@ -617,14 +632,14 @@ export default function HeroCarousel() {
             ) : (
               <>
                 <Pause className="w-2.5 h-2.5 text-[#C2AA6A] fill-[#C2AA6A]" />
-                <span className="hidden sm:inline">30s Auto</span>
+                <span className="hidden sm:inline">10s Auto</span>
               </>
             )}
           </button>
         </div>
       </div>
 
-      {/* 30-Second Animated Progress Bar */}
+      {/* 10-Second Animated Progress Bar */}
       <div className="max-w-[180px] sm:max-w-xs mx-auto mt-1.5 h-0.5 bg-[#C2AA6A]/25 rounded-full overflow-hidden">
         <div
           key={progressKey}

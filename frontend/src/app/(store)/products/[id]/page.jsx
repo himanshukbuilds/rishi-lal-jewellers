@@ -23,6 +23,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import ProductCard from '@/components/product/ProductCard';
+import ProductImageZoom from '@/components/product/ProductImageZoom';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import { api } from '@/services/api';
@@ -164,26 +165,26 @@ export default function ProductDetailsPage() {
           {/* Left: Multi-Image Gallery */}
           <div className="space-y-3 sm:space-y-4">
             {/* Main Stage Image */}
-            <div className="relative aspect-square rounded-sm overflow-hidden bg-white border border-gold-300/60 shadow-sm">
-              {product.modelUrl ? (
+            {product.modelUrl ? (
+              <div className="relative aspect-square rounded-sm overflow-hidden bg-white border border-gold-300/60 shadow-sm">
                 <Product3DViewer modelUrl={product.modelUrl} image={images[selectedImageIndex]} name={product.name} />
-              ) : (
-                <SafeImage
-                  src={images[selectedImageIndex]}
-                  alt={product.name}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 96vw, 50vw"
-                  className="object-contain p-3 sm:p-4 transition-all duration-300"
-                  fallbackSrc="/images/placeholder.jpg"
-                />
-              )}
-
-              {(product.purity || product.metalType) && <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/95 text-[#8B1E2D] text-[10px] sm:text-[11px] font-sans px-2.5 sm:px-3 py-1 rounded-sm border border-[#E6DFD3]">
-                {product.purity || product.metalType}
-              </div>}
-              {product.imageType && <div className="absolute bottom-3 left-3 bg-white/95 px-2.5 py-1.5 text-[9px] uppercase tracking-wider text-[#53685D]">{product.imageType}</div>}
-            </div>
+                {(product.purity || product.metalType) && <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/95 text-[#8B1E2D] text-[10px] sm:text-[11px] font-sans px-2.5 sm:px-3 py-1 rounded-sm border border-[#E6DFD3]">
+                  {product.purity || product.metalType}
+                </div>}
+                {product.imageType && <div className="absolute bottom-3 left-3 bg-white/95 px-2.5 py-1.5 text-[9px] uppercase tracking-wider text-[#53685D]">{product.imageType}</div>}
+              </div>
+            ) : (
+              <ProductImageZoom
+                src={images[selectedImageIndex]}
+                alt={product.name}
+                fallbackSrc="/images/placeholder.jpg"
+              >
+                {(product.purity || product.metalType) && <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/95 text-[#8B1E2D] text-[10px] sm:text-[11px] font-sans px-2.5 sm:px-3 py-1 rounded-sm border border-[#E6DFD3] pointer-events-none">
+                  {product.purity || product.metalType}
+                </div>}
+                {product.imageType && <div className="absolute bottom-3 left-3 bg-white/95 px-2.5 py-1.5 text-[9px] uppercase tracking-wider text-[#53685D] pointer-events-none">{product.imageType}</div>}
+              </ProductImageZoom>
+            )}
 
             {/* Thumbnail Row */}
             {images.length > 1 && (

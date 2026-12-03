@@ -19,8 +19,8 @@ export default function HomePage() {
   return (
     <div className="flex flex-col w-full">
       <HeroCarousel />
-      <CategoryGrid />
       <DailyWearProducts showViewAll id="casual-daily-wear" />
+      <CategoryGrid />
       <LivePreciousMetalsPrices />
       <ShopByGender />
       <CollectionsShowcase />
