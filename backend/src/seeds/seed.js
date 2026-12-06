@@ -10,7 +10,7 @@ const { ADMIN_ACCOUNT, DEMO_ACCOUNTS } = require('../config/constants');
 // Verified high-definition luxury jewelry imagery
 const JEWELRY_IMAGES = {
   bridalChoker: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80',
-  bridalSet: 'https://images.unsplash.com/photo-1611591475152-473523dd665e?auto=format&fit=crop&w=900&q=80',
+  bridalSet: '/images/home/royal_bridal_portrait.jpg',
   diamondRing: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=80',
   solitaireStuds: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=80',
   goldJhumka: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80',
@@ -18,7 +18,7 @@ const JEWELRY_IMAGES = {
   goldNecklace: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=80',
   emeraldPendant: 'https://images.unsplash.com/photo-1598560917505-59a3ad559071?auto=format&fit=crop&w=900&q=80',
   rubyRing: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=80',
-  diamondBracelet: 'https://images.unsplash.com/photo-1611591475152-473523dd665e?auto=format&fit=crop&w=900&q=80',
+  diamondBracelet: '/images/diamond/products/diamond-bracelet.jpg',
   goldKada: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=900&q=80',
   pearlChoker: 'https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?auto=format&fit=crop&w=900&q=80',
   menGoldRing: 'https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?auto=format&fit=crop&w=900&q=80',

@@ -28,7 +28,7 @@ export const FALLBACK_CATEGORIES = [
     name: 'Bridal',
     slug: 'bridal',
     description: 'Opulent royal bridal ensembles and heritage wedding jewelry crafted for your grand celebration.',
-    image: 'https://images.unsplash.com/photo-1611591475152-473523dd665e?auto=format&fit=crop&w=900&q=80',
+    image: '/images/home/royal_bridal_portrait.jpg',
     featured: true,
     displayOrder: 3,
   },
@@ -103,7 +103,7 @@ export const FALLBACK_PRODUCTS = [
     availableSizes: ['Adjustable Dori'],
     images: [
       'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1611591475152-473523dd665e?auto=format&fit=crop&w=900&q=80',
+      '/images/home/royal_bridal_portrait.jpg',
       'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=80'
     ],
     stock: 3,
@@ -349,7 +349,7 @@ export const FALLBACK_PRODUCTS = [
     ],
     availableSizes: ['6.5 inch', '7.0 inch', '7.5 inch'],
     images: [
-      'https://images.unsplash.com/photo-1611591475152-473523dd665e?auto=format&fit=crop&w=900&q=80',
+      '/images/diamond/products/diamond-bracelet.jpg',
       'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80'
     ],
     stock: 6,

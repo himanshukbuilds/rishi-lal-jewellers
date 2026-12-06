@@ -55,7 +55,7 @@ const categoryBanners = {
     title: 'Haars, Collars & Mangalsutras',
     tagline: 'Layered royal haars & modern daily necklaces',
     desc: 'From contemporary diamond mangalsutras to multi-strand emerald haars and choker collars.',
-    bannerImg: 'https://images.unsplash.com/photo-1611591475152-473523dd665e?auto=format&fit=crop&w=1600&q=85',
+    bannerImg: '/images/diamond/products/diamond-necklace.jpg',
   },
   bangles: {
     title: 'Kadas, Bangles & Bracelets',
