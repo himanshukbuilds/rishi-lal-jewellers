@@ -6,9 +6,12 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { ShieldAlert, Lock, Mail, ArrowRight, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { ShieldAlert, Lock, Mail, ArrowRight, ShieldCheck, ArrowLeft, Sparkles } from 'lucide-react';
 import BrandLogo from '@/components/common/BrandLogo';
 import { useAuth } from '@/context/AuthContext';
+
+const DEMO_ADMIN_EMAIL = process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL || 'demo-admin@rishilaljewellers.com';
+const DEMO_ADMIN_PASSWORD = process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD || 'RishiAdmin@2026';
 
 const adminLoginSchema = z.object({
   email: z.string().min(1, 'Please enter admin email').email('Please enter a valid email address'),
@@ -19,10 +22,12 @@ export default function AdminLoginPage() {
   const router = useRouter();
   const { adminLogin } = useAuth();
   const [authError, setAuthError] = useState(null);
+  const [demoSigningIn, setDemoSigningIn] = useState(false);
 
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(adminLoginSchema),
@@ -35,6 +40,25 @@ export default function AdminLoginPage() {
       router.push('/admin/dashboard');
     } catch (err) {
       setAuthError(err.message || 'Access Forbidden: Invalid administrator credentials.');
+    }
+  };
+
+  const handleFillDemoAdmin = () => {
+    setValue('email', DEMO_ADMIN_EMAIL, { shouldValidate: true });
+    setValue('password', DEMO_ADMIN_PASSWORD, { shouldValidate: true });
+    setAuthError(null);
+  };
+
+  const handleDemoAdminSignIn = async () => {
+    handleFillDemoAdmin();
+    setDemoSigningIn(true);
+    try {
+      await adminLogin(DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD);
+      router.push('/admin/dashboard');
+    } catch (err) {
+      setAuthError(err.message || 'Unable to sign in with demo admin credentials.');
+    } finally {
+      setDemoSigningIn(false);
     }
   };
 
@@ -59,6 +83,38 @@ export default function AdminLoginPage() {
             <span className="leading-relaxed">
               Private access. Only authorized Rishi Lal Atelier master credentials may authenticate.
             </span>
+          </div>
+
+          {/* Demo Admin Credentials Helper */}
+          <div className="mb-5 p-3.5 bg-emerald-950/80 rounded-sm border border-gold-400/40 space-y-2.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-gold-300 font-serif font-semibold uppercase tracking-wider text-[11px]">
+                <Sparkles className="w-3.5 h-3.5 text-gold-400" />
+                <span>Demo Admin Credentials</span>
+              </div>
+              <span className="text-[10px] text-ivory-300/70 font-sans">Viva / Demo Access</span>
+            </div>
+            <div className="text-[11px] text-ivory-200/90 font-mono space-y-0.5 bg-emerald-900/60 px-2.5 py-2 rounded-xs border border-gold-400/20">
+              <div>Email: <span className="text-gold-300">{DEMO_ADMIN_EMAIL}</span></div>
+              <div>Password: <span className="text-gold-300">{DEMO_ADMIN_PASSWORD}</span></div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={handleFillDemoAdmin}
+                className="py-1.5 px-2.5 bg-emerald-900 hover:bg-emerald-800 text-gold-300 border border-gold-400/40 text-[11px] font-semibold uppercase tracking-wider rounded-xs transition-colors"
+              >
+                Fill Demo Credentials
+              </button>
+              <button
+                type="button"
+                disabled={demoSigningIn || isSubmitting}
+                onClick={handleDemoAdminSignIn}
+                className="py-1.5 px-2.5 bg-gold-500 hover:bg-gold-400 text-emerald-950 text-[11px] font-semibold uppercase tracking-wider rounded-xs transition-colors disabled:opacity-50"
+              >
+                {demoSigningIn ? 'Signing In...' : 'Demo Admin Sign In'}
+              </button>
+            </div>
           </div>
 
           {authError && (

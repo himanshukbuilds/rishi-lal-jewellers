@@ -192,14 +192,12 @@ test('Email Verification Test Suite', async (t) => {
     assert.strictEqual(getStatus(), 201);
     const data = getData();
     assert.strictEqual(data.success, true);
-    assert.strictEqual(data.requiresVerification, true);
-    assert.strictEqual(data.token, undefined, 'Must NOT issue session JWT before verification');
+    assert.strictEqual(data.requiresVerification, false);
+    assert.ok(data.token, 'Must immediately issue session JWT upon registration');
 
     const userInDb = inMemoryUsers.find((u) => u.email === 'aanya.verma@example.com');
     assert.ok(userInDb, 'User must exist in DB');
-    assert.strictEqual(userInDb.isEmailVerified, false, 'Account must start in unverified state');
-    assert.ok(userInDb.emailVerificationToken, 'Token hash must be stored');
-    assert.ok(userInDb.emailVerificationExpires > new Date(), 'Expiration must be in the future');
+    assert.strictEqual(userInDb.isEmailVerified, true, 'Account must start in active/verified state');
   });
 
   // 2. Duplicate registration is rejected
@@ -231,7 +229,7 @@ test('Email Verification Test Suite', async (t) => {
     assert.match(data.message, /already exists/i);
   });
 
-  // 3. Verification email is requested from the configured email provider
+  // 3. Verification email is requested from the configured email provider on resendVerification
   await t.test('3. Verification email is requested from the configured email provider', async () => {
     let capturedCall = null;
     emailService.setMockHandler(async (opts) => {
@@ -239,16 +237,23 @@ test('Email Verification Test Suite', async (t) => {
       return { success: true, id: 'provider-msg-123' };
     });
 
-    const { req, res } = createMockReqRes({
+    const unverifiedLegacy = new MockUserDoc({
+      name: 'Kavita Sen',
+      email: 'kavita.sen@example.com',
+      password: 'Password@123',
+      isEmailVerified: false,
+    });
+    await unverifiedLegacy.save();
+
+    const { req, res, getStatus } = createMockReqRes({
       body: {
-        name: 'Kavita Sen',
         email: 'kavita.sen@example.com',
-        password: 'Password@123',
       },
     });
 
-    await authController.register(req, res, () => {});
+    await authController.resendVerification(req, res, () => {});
 
+    assert.strictEqual(getStatus(), 200);
     assert.ok(capturedCall, 'Email provider should receive dispatch request');
     assert.strictEqual(capturedCall.to, 'kavita.sen@example.com');
     assert.strictEqual(capturedCall.name, 'Kavita Sen');
@@ -352,10 +357,10 @@ test('Email Verification Test Suite', async (t) => {
     assert.strictEqual(getData2().code, 'INVALID_OR_EXPIRED_TOKEN');
   });
 
-  // 8. Unverified users cannot log in
-  await t.test('8. Unverified users cannot log in', async () => {
+  // 8. Newly created or legacy unverified users can log in immediately
+  await t.test('8. Users can log in immediately without email verification block', async () => {
     const unverified = new MockUserDoc({
-      name: 'Unverified Patron',
+      name: 'Immediate Patron',
       email: 'unverified@example.com',
       password: 'CorrectPassword@123',
       isEmailVerified: false,
@@ -370,11 +375,11 @@ test('Email Verification Test Suite', async (t) => {
     });
     await authController.login(loginReq, loginRes, () => {});
 
-    assert.strictEqual(getStatus(), 403);
+    assert.strictEqual(getStatus(), 200);
     const data = getData();
-    assert.strictEqual(data.success, false);
-    assert.strictEqual(data.code, 'EMAIL_NOT_VERIFIED');
-    assert.strictEqual(data.token, undefined, 'No token should be issued to unverified accounts');
+    assert.strictEqual(data.success, true);
+    assert.ok(data.token, 'Token should be issued immediately on login');
+    assert.strictEqual(data.user.isEmailVerified, true);
   });
 
   // 9. Verified users can log in
@@ -403,15 +408,9 @@ test('Email Verification Test Suite', async (t) => {
     assert.strictEqual(data.user.isEmailVerified, true);
   });
 
-  // 10. Registration followed by verification leads to homepage
-  await t.test('10. Registration followed by verification leads to homepage', async () => {
-    let capturedUrl = null;
-    emailService.setMockHandler(async (opts) => {
-      capturedUrl = opts.verificationUrl;
-      return { success: true };
-    });
-
-    const { req: regReq, res: regRes } = createMockReqRes({
+  // 10. Registration immediately returns active session token and user
+  await t.test('10. Registration immediately issues session token for homepage redirect', async () => {
+    const { req: regReq, res: regRes, getStatus, getData } = createMockReqRes({
       body: {
         name: 'Homepage Redirect Patron',
         email: 'home.redirect@example.com',
@@ -420,10 +419,11 @@ test('Email Verification Test Suite', async (t) => {
     });
     await authController.register(regReq, regRes, () => {});
 
-    assert.ok(capturedUrl);
-    const parsedUrl = new URL(capturedUrl);
-    assert.strictEqual(parsedUrl.pathname, '/verify-email');
-    assert.ok(parsedUrl.searchParams.get('token'), 'Must carry token param');
+    assert.strictEqual(getStatus(), 201);
+    const data = getData();
+    assert.strictEqual(data.success, true);
+    assert.ok(data.token, 'Must immediately return session token');
+    assert.strictEqual(data.user.isEmailVerified, true);
   });
 
   // 11. Normal customer login leads to '/'

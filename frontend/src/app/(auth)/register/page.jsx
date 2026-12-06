@@ -70,14 +70,9 @@ export default function RegisterPage() {
         sessionStorage.setItem('rj_intro_seen', 'true');
       }
 
-      const isVerified = res?.user?.isEmailVerified || !res?.requiresVerification;
-      const message = isVerified
-        ? 'Welcome to Rishi Lal Privileges. Your account is active. Taking you to the homepage...'
-        : 'Your patron account has been created. A verification link has been sent to your email. Guiding you to the homepage...';
-
       setSuccessInfo({
-        title: 'Account Created Successfully',
-        message,
+        title: 'Account Created & Signed In',
+        message: 'Welcome to Rishi Lal Privileges. Your account is active. Taking you to the storefront...',
       });
 
       // Safe return destination validation (defaults to homepage '/')
@@ -95,8 +90,8 @@ export default function RegisterPage() {
       }
 
       setTimeout(() => {
-        router.push(destination);
-      }, 1100);
+        router.replace(destination);
+      }, 600);
     } catch (err) {
       setAuthError(err.message || 'Unable to register. Please verify your details.');
     }

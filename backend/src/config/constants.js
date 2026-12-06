@@ -26,6 +26,12 @@ module.exports = {
     role: 'admin'
   },
   DEMO_ACCOUNTS: {
+    ADMIN: {
+      email: (process.env.DEMO_ADMIN_EMAIL || 'demo-admin@rishilaljewellers.com').toLowerCase(),
+      password: process.env.DEMO_ADMIN_PASSWORD || 'RishiAdmin@2026',
+      name: 'Rishi Lal Demo Curator',
+      role: 'admin'
+    },
     CUSTOMER: {
       email: 'customer@rishilaljewellers.demo',
       password: 'Customer@123',

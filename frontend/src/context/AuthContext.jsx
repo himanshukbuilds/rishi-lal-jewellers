@@ -76,10 +76,9 @@ export const AuthProvider = ({ children }) => {
     return data.user;
   };
 
-  // Customer Registration (requires email verification before session is issued)
+  // Customer Registration (immediately activates account and issues session)
   const register = async (userData) => {
     const data = await api.register(userData);
-    // If backend returns a token (e.g. if instant verification was enabled or demo), save it
     if (data.token && data.user) {
       setToken(data.token);
       setUser(data.user);

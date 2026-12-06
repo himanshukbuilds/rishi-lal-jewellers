@@ -51,75 +51,40 @@ exports.register = async (req, res, next) => {
     // Check for existing account
     const existingUser = await User.findOne({ email: normalizedEmail });
     if (existingUser) {
-      if (existingUser.isEmailVerified) {
-        return res.status(400).json({
-          success: false,
-          message: 'An account with this email address already exists. Please sign in.'
-        });
-      }
       return res.status(400).json({
         success: false,
-        code: 'EMAIL_UNVERIFIED',
-        message: 'An unverified account with this email address already exists. Please check your inbox or request a new verification email.'
+        message: 'An account with this email address already exists. Please sign in.'
       });
     }
 
-    // Role strictly defaults to 'customer'
+    // Role strictly defaults to 'customer' and account is active immediately (no email verification wall)
     const user = new User({
       name: name.trim(),
       email: normalizedEmail,
       password,
       phone: phone ? phone.trim() : undefined,
       role: 'customer',
-      isEmailVerified: false
+      isEmailVerified: true
     });
 
-    // In local development without configured Resend key, auto-verify for frictionless onboarding
-    const isDevAutoVerify = !RESEND_API_KEY && process.env.NODE_ENV === 'development';
-    if (isDevAutoVerify) {
-      user.isEmailVerified = true;
-    }
-
-    // Generate single-use crypto random verification token and store SHA-256 hash
-    const rawToken = user.createEmailVerificationToken();
-    user.lastVerificationEmailSent = new Date();
     await user.save();
 
-    // Send actual branded verification email
-    let emailResult = null;
-    try {
-      emailResult = await emailService.sendVerificationEmail({
-        to: user.email,
-        name: user.name,
-        token: rawToken
-      });
-    } catch (emailErr) {
-      // Rollback user creation if email sending fails so customer can retry cleanly
-      await User.findByIdAndDelete(user._id);
-      return res.status(500).json({
-        success: false,
-        message: emailErr.message || 'Unable to deliver verification email. Please verify your email address or try again.'
-      });
-    }
+    const token = generateToken(user._id);
 
     res.status(201).json({
       success: true,
-      requiresVerification: !isDevAutoVerify,
-      message: isDevAutoVerify
-        ? 'Account created and verified successfully. Welcome to Rishi Lal Privileges.'
-        : 'Account created successfully. A verification link has been sent to your email address. Please verify to activate your account.',
+      requiresVerification: false,
+      message: 'Account created and signed in successfully. Welcome to Rishi Lal Privileges.',
       email: user.email,
-      verificationUrl: emailResult?.verificationUrl || undefined,
-      token: isDevAutoVerify ? generateToken(user._id) : undefined,
-      user: isDevAutoVerify
-        ? {
-            id: user._id,
-            name: user.name,
-            email: user.email,
-            role: user.role,
-            isEmailVerified: true
-          }
-        : undefined
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        phone: user.phone,
+        isEmailVerified: true
+      }
     });
   } catch (err) {
     next(err);
@@ -280,7 +245,23 @@ exports.login = async (req, res, next) => {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-    const user = await User.findOne({ email: normalizedEmail }).select('+password');
+    let user = await User.findOne({ email: normalizedEmail }).select('+password');
+
+    // Auto-provision demo admin account if not yet seeded in database
+    if (
+      !user &&
+      DEMO_ACCOUNTS?.ADMIN?.email &&
+      normalizedEmail === DEMO_ACCOUNTS.ADMIN.email.toLowerCase() &&
+      password === DEMO_ACCOUNTS.ADMIN.password
+    ) {
+      user = await User.create({
+        name: DEMO_ACCOUNTS.ADMIN.name,
+        email: DEMO_ACCOUNTS.ADMIN.email,
+        password: DEMO_ACCOUNTS.ADMIN.password,
+        role: 'admin',
+        isEmailVerified: true
+      });
+    }
 
     if (!user) {
       return res.status(401).json({
@@ -297,27 +278,10 @@ exports.login = async (req, res, next) => {
       });
     }
 
-    // Check email verification status
-    // Administrators and designated evaluation customer accounts are verified
-    const isExemptAccount = (
-      user.role === 'admin' ||
-      (ADMIN_ACCOUNT?.email && user.email === ADMIN_ACCOUNT.email.toLowerCase()) ||
-      (DEMO_ACCOUNTS?.CUSTOMER?.email && user.email === DEMO_ACCOUNTS.CUSTOMER.email.toLowerCase())
-    );
-
-    if (!user.isEmailVerified && !isExemptAccount) {
-      if (!RESEND_API_KEY && process.env.NODE_ENV === 'development') {
-        user.isEmailVerified = true;
-        await user.save();
-        console.log(`[Auth] Auto-verified ${user.email} in development mode.`);
-      } else {
-        return res.status(403).json({
-          success: false,
-          code: 'EMAIL_NOT_VERIFIED',
-          message: 'Please verify your email address before signing in. Check your inbox for the verification link.',
-          email: user.email
-        });
-      }
+    // Ensure account is marked active/verified without blocking login
+    if (!user.isEmailVerified) {
+      user.isEmailVerified = true;
+      await user.save();
     }
 
     const token = generateToken(user._id);
